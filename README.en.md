@@ -56,7 +56,7 @@ const wifi = ref(true);
 
 ### uni-app Vue 3 · uni_modules
 
-Build the candidate from this repository’s root directory.
+Install the plugin once in your uni-app Vue 3 project and build for Web (H5), WeChat Mini Program, or Alipay Mini Program. Build the candidate from this repository’s root directory.
 
 ```sh
 npm ci
@@ -376,9 +376,10 @@ npm run build
 npm run test:e2e
 ```
 
-For the H5 gallery, run `npm --prefix examples/uni-app run dev:h5` and open `/#/pages/components/index`. These commands build and verify the same gallery for the mini programs.
+For the H5 gallery, run `npm --prefix examples/uni-app run dev:h5` and open `/#/pages/components/index`. These commands build the same uni-app gallery for all three targets and verify the two mini program outputs.
 
 ```sh
+npm --prefix examples/uni-app run build:h5
 npm --prefix examples/uni-app run build:mp-weixin
 npm run test:package
 npm --prefix examples/uni-app run build:mp-alipay

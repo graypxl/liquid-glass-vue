@@ -56,9 +56,9 @@ onMounted(async () => {
       <CodeBlock :code="installCommand" label="install command" />
       <p>For Vue 3.5.2 or later, install the npm package and import <code>@graypxl/liquid-glass-vue/styles.css</code> once at your app entry.</p>
       <CodeBlock :code="quickStart" label="quick start code" />
-      <p>For classic uni-app Vue 3, run <code>{{ uniInstallCommand }}</code> in the <a :href="sourceUrl">source repository</a>.
+      <p>For uni-app with Vue 3, run <code>{{ uniInstallCommand }}</code> in the <a :href="sourceUrl">source repository</a>.
         Copy <code>{{ uniModulePath }}</code> into your app's <code>uni_modules</code> directory and use the <code>glass-*</code> tags with easycom.
-        H5 loads the browser renderer and its styles. The same build includes native WeChat and Alipay components for mini program testing.</p>
+        Build your uni-app project for Web (H5), WeChat Mini Program, or Alipay Mini Program using the same plugin. The Web target loads the browser renderer and styles automatically.</p>
     </section>
     <section id="api">
       <h2>Liquid glass components</h2>

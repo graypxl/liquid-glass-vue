@@ -105,7 +105,7 @@ function sprinkle(event: PointerEvent) {
           {{ copied ? tr('Copied, paste it into your AI agent', '已复制，可粘贴到 AI 助手') : tr('Copy setup prompt for AI agents', '复制 AI 安装提示词') }}
         </GlassButton>
       </div>
-      <p class="hero__lede">{{ tr('Apple-Style Liquid Glass Components for Vue 3 and uni-app H5. MIT Licensed.', '适用于 Vue 3 和 uni-app H5 的 Apple 风格液态玻璃组件，采用 MIT 许可证。') }}</p>
+      <p class="hero__lede">{{ tr('Apple-Style Liquid Glass Components for Vue 3 and uni-app. MIT Licensed.', '适用于 Vue 3 和 uni-app 的 Apple 风格液态玻璃组件，采用 MIT 许可证。') }}</p>
       <div class="hero__ctas">
         <GlassButton variant="tinted" tint="#a371f7" :icon="brand('github', 18)" :href="landingLinks.github" target="_blank" rel="noreferrer">GitHub</GlassButton>
         <GlassButton variant="tinted" tint="#e5484d" :icon="brand('npm', 16)" :href="landingLinks.npm" target="_blank" rel="noreferrer">npm</GlassButton>

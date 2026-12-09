@@ -56,7 +56,7 @@ const wifi = ref(true);
 
 ### uni-app Vue 3 · uni_modules
 
-在本仓库根目录构建插件候选版。
+同一个 uni-app Vue 3 项目安装一次插件，即可分别构建 Web（H5）、微信小程序和支付宝小程序。先在本仓库根目录构建插件候选版。
 
 ```sh
 npm ci
@@ -376,9 +376,10 @@ npm run build
 npm run test:e2e
 ```
 
-运行 `npm --prefix examples/uni-app run dev:h5` 并打开 `/#/pages/components/index`，即可查看 H5 展台。以下命令构建同一个小程序展台并检查产物。
+运行 `npm --prefix examples/uni-app run dev:h5` 并打开 `/#/pages/components/index`，即可查看 H5 展台。以下命令将同一个 uni-app 展台构建为三个目标，并检查两个小程序产物。
 
 ```sh
+npm --prefix examples/uni-app run build:h5
 npm --prefix examples/uni-app run build:mp-weixin
 npm run test:package
 npm --prefix examples/uni-app run build:mp-alipay

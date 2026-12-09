@@ -29,7 +29,7 @@ export const referenceText = {
     'Requires Vue 3.5.2 or later. Import `@graypxl/liquid-glass-vue/styles.css` once at your app entry. [Vue package on npm](' + npmPackageUrl + ').',
     '### uni-app Vue 3',
     'Run `' + uniInstallCommand + '` in the [source repository](' + sourceUrl + '). Copy `' + uniModulePath + '` into the app’s `uni_modules` directory and use the `glass-*` tags with easycom.',
-    'H5 loads the browser renderer and its styles. The same build includes native WeChat components as a candidate for device testing.',
+    'Use the same plugin to build your uni-app project for Web (H5), WeChat Mini Program, or Alipay Mini Program. The Web target loads the browser renderer and styles automatically.',
     '## Quick start',
     '```vue\n' + quickStart + '\n```',
     ...guides.map(printGuide),
@@ -42,6 +42,6 @@ export const referenceText = {
     '- [Full component API and examples in Markdown](./docs.md)',
     '',
     'Components: ' + guides.map(guide => guide.name).join(', ') + '.',
-    'The uni-app plugin build provides easycom tags for H5 and a native WeChat candidate.',
+    'The uni-app plugin provides easycom tags for Web (H5), WeChat Mini Program, and Alipay Mini Program.',
   ].join('\n') + '\n',
 } as const;
