@@ -7,7 +7,6 @@
 简体中文 · [English](README.en.md)
 
 [![npm](https://img.shields.io/npm/v/@graypxl/liquid-glass-vue?style=for-the-badge&logo=npm&color=cb3837)](https://www.npmjs.com/package/@graypxl/liquid-glass-vue)
-[![npm 下载量](https://img.shields.io/npm/dt/@graypxl/liquid-glass-vue?style=for-the-badge&color=0a84ff)](https://www.npmjs.com/package/@graypxl/liquid-glass-vue)
 [![JavaScript 体积](https://img.shields.io/badge/JS_Gzip-25.7_kB-30d158?style=for-the-badge)](https://www.npmjs.com/package/@graypxl/liquid-glass-vue?activeTab=code)
 [![运行时依赖](https://img.shields.io/badge/Runtime_Dependencies-0-30d158?style=for-the-badge)](https://www.npmjs.com/package/@graypxl/liquid-glass-vue?activeTab=dependencies)
 

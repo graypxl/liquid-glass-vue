@@ -76,8 +76,18 @@ function refresh() {
   const info = typeof uni.getWindowInfo === 'function' ? uni.getWindowInfo() : uni.getSystemInfoSync();
   const height = Math.max(1, info.windowHeight);
   // The safe area uses screen coordinates, while the sheet is fixed to the page window.
-  const safeTop = info.safeArea?.top ?? info.safeAreaInsets?.top ?? info.statusBarHeight ?? 0;
-  const windowTop = 'screenTop' in info ? info.screenTop ?? 0 : 0;
+  let safeTop = info.safeArea?.top ?? info.safeAreaInsets?.top ?? info.statusBarHeight ?? 0;
+  let windowTop = 'screenTop' in info ? info.screenTop ?? 0 : 0;
+  // #ifdef MP-ALIPAY
+  // Transparent navigation can keep the reported bar offset even when the page fills the screen.
+  if (Number.isFinite(info.screenHeight)) windowTop = clamp(windowTop, 0, Math.max(0, info.screenHeight - height));
+  // The system capsule sits below the safe area's status-bar edge.
+  const capsule = uni.getMenuButtonBoundingClientRect?.();
+  if (capsule && capsule.left > 0 && capsule.right > capsule.left && capsule.right <= info.screenWidth
+    && capsule.top >= 0 && capsule.bottom > capsule.top && capsule.bottom <= info.screenHeight) {
+    safeTop = Math.max(safeTop, capsule.bottom);
+  }
+  // #endif
   const topGap = clamp(Math.max(edge, safeTop - windowTop + 8), 0, Math.max(0, height - handleHeight));
   viewport.value = {
     height,
