@@ -27,6 +27,8 @@ test('the homepage and documentation show and copy public npm installation', asy
   const install = page.locator('#install');
   await expect(install.locator('.install__command code')).toHaveText(command);
   await expect(install.getByRole('link', { name: 'npm', exact: true })).toHaveAttribute('href', npm);
+  await expect(install.locator('.install__links')).toHaveCSS('column-gap', '12px');
+  await expect(install.getByRole('link', { name: 'Documentation' })).toHaveCSS('padding-right', '12px');
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   const linkCenters = await install.locator('.install__links > a').evaluateAll(links => links.map(link => {
     const { top, height } = link.getBoundingClientRect();

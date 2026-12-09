@@ -1438,6 +1438,11 @@ html[data-morph] .hero__title-text[data-docked] {
   max-width: 100%;
 }
 
+.install__docs {
+  padding: 12px;
+  font-weight: 500;
+}
+
 /* Agent hand-off */
 .agent {
   display: flex;
