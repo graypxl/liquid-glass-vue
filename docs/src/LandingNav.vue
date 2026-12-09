@@ -116,7 +116,7 @@ onBeforeUnmount(() => stop?.());
         />
         <GlassButton
           size="sm" class="nav__github" aria-label="GitHub" :icon="brand('github', 18)"
-          :href="landingLinks.github" :disabled="!landingLinks.github" target="_blank"
+          :href="landingLinks.github" target="_blank"
         />
         <GlassButton size="sm" variant="filled" href="#install">Install</GlassButton>
         <GlassButton

@@ -81,17 +81,6 @@
   margin-top: 28px;
 }
 
-/* Fit the longer local package command alongside the prompt at desktop widths. */
-@media (min-width: 730px) {
-  .hero__install { flex-wrap: nowrap; }
-  .hero__install .install__command { min-width: 0; }
-  .hero__install > .lg-button { flex: none; }
-}
-
-@media (730px <= width <= 860px) {
-  .hero__install .install__command { font-size: 12px; }
-}
-
 .hero__ctas {
   display: flex;
   justify-content: center;

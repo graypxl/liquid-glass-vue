@@ -2,6 +2,8 @@
 
 面向 Vue 3 和 uni-app H5 的液态玻璃组件库，包含九个组件、使用文档和交互演示。
 
+[在线看演示](https://graypxl.github.io/liquid-glass-vue/) · [组件文档](https://graypxl.github.io/liquid-glass-vue/docs/)
+
 ## 本地预览
 
 ```bash

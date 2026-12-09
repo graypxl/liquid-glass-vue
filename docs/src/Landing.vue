@@ -45,7 +45,7 @@ onMounted(async () => {
           <a :href="`${base}docs/`">Documentation</a>
           <a :href="`${base}llms.txt`">llms.txt</a>
           <a v-if="landingLinks.npm" :href="landingLinks.npm" target="_blank" rel="noreferrer">npm</a>
-          <a v-if="landingLinks.github" :href="landingLinks.github" target="_blank" rel="noreferrer">GitHub</a>
+          <a :href="landingLinks.github" target="_blank" rel="noreferrer">GitHub</a>
         </nav>
         <p class="footer__legal">MIT License · Liquid Glass for Vue 3</p>
       </div>

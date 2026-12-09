@@ -7,6 +7,7 @@ test('the prerelease homepage directs visitors to local development without expo
   const hero = page.locator('.hero');
   await expect(hero.getByText('npm release pending')).toBeVisible();
   await expect(hero.getByRole('button', { name: 'npm', exact: true })).toBeDisabled();
+  await expect(hero.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/graypxl/liquid-glass-vue');
   await expect(page.locator('main')).not.toContainText('.tgz');
   await hero.getByRole('link', { name: 'View local development setup' }).click();
   await expect(page).toHaveURL(/\/docs\/#quick-start$/);
@@ -29,13 +30,13 @@ test('homepage anchors, documentation, and standalone playground open the local 
 
   await page.locator('.hero__ctas').getByRole('link', { name: 'Documentation' }).click();
   await expect(page.getByRole('navigation', { name: 'Documentation', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Vue 3 playground', exact: true }).click();
+  await expect(page).toHaveURL(url => /^\/playground\/?$/.test(url.pathname));
+  await expect(page.getByTestId('glass-showcase')).toBeVisible();
+  await page.goBack();
   await page.getByRole('link', { name: 'Live demo' }).click();
   await expect(page).toHaveURL(url => url.pathname === '/');
   await expect(title).toBeVisible();
-
-  await page.locator('#install').getByRole('link', { name: 'Playground', exact: true }).click();
-  await expect(page).toHaveURL(url => /^\/playground\/?$/.test(url.pathname));
-  await expect(page.getByTestId('glass-showcase')).toBeVisible();
 });
 
 test('the centered phone changes tabs and shares its preview theme with both decorative phones', async ({ page }) => {

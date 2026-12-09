@@ -12,7 +12,6 @@ import { landingLinks } from './landing-links';
 
 const props = defineProps<{ part: 'video' | 'playground' | 'install'; mode: 'light' | 'dark' }>();
 const docs = `${import.meta.env.BASE_URL}docs/`;
-const h5 = `${import.meta.env.BASE_URL}playground/`;
 const stage = ref<HTMLElement | null>(null);
 const lens = ref<HTMLElement | null>(null);
 const poster = ref<HTMLElement | null>(null);
@@ -177,8 +176,7 @@ onBeforeUnmount(() => {
       <a class="install__docs" :href="docs">Documentation →</a>
       <GlassButton v-if="landingLinks.npm" :href="landingLinks.npm" target="_blank" rel="noreferrer">npm</GlassButton>
       <GlassButton v-else :href="`${docs}#quick-start`">Vue 3 setup</GlassButton>
-      <GlassButton v-if="landingLinks.github" :href="landingLinks.github" target="_blank" rel="noreferrer">GitHub</GlassButton>
-      <GlassButton v-else :href="h5">Playground</GlassButton>
+      <GlassButton :href="landingLinks.github" target="_blank" rel="noreferrer">GitHub</GlassButton>
     </div>
 
     <div class="agent">
