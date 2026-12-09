@@ -12,12 +12,16 @@ async function point(locator: Locator, fraction = 0.5) {
 }
 
 test('Switch preserves controlled, initial, disabled and accessible states', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/docs/#switch');
   const controlled = example(page, 'switch', 'Controlled').getByRole('switch', { name: 'Example switch' });
   const uncontrolled = example(page, 'switch', 'Uncontrolled').getByRole('switch', { name: 'Bluetooth' });
   const disabled = example(page, 'switch', 'Disabled').getByRole('switch', { name: 'Managed by your organisation' });
 
   await expect(controlled).toHaveAttribute('aria-checked', 'true');
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  await controlled.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect(controlled).toBeInViewport();
   await controlled.click();
   await expect(controlled).toHaveAttribute('aria-checked', 'false');
   await controlled.press('Space');

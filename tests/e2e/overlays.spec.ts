@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { sheetTopFraction } from './sheet-geometry';
 
 async function openMenu(trigger: Locator, menu: Locator) {
   await trigger.evaluate(element => element.scrollIntoView({ block: 'center' }));
@@ -20,11 +21,6 @@ async function drag(page: Page, from: { x: number; y: number }, to: { x: number;
   await page.mouse.move(to.x, to.y, { steps: 10 });
   await page.mouse.up();
 }
-
-const sheetTopFraction = (dialog: Locator) => dialog.evaluate(element => {
-  const layer = element.parentElement!.getBoundingClientRect();
-  return (element.getBoundingClientRect().top - layer.top) / layer.height;
-});
 
 test('menu morphs from its trigger, announces choices, and restores keyboard focus', async ({ page }) => {
   await page.goto('/docs/#menu');

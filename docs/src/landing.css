@@ -1282,8 +1282,13 @@ html[data-morph] .hero__title-text[data-docked] {
     flex-wrap: wrap;
   }
 
+  /* Reclaim up to 12px of card padding per side for five labels. */
+  .playground__dock[data-labels][data-tab-count='5'] {
+    margin-inline: clamp(-12px, calc((100vw - 344px) / 2), 0px);
+  }
+
   .playground__dock[data-labels]:has(> .playground__dock-search) > .lg-nav {
-    flex: 1 0 min(100%, calc(39px * var(--playground-tab-count) + 8px));
+    flex: 1 0 min(100%, calc(46px * var(--playground-tab-count) + 2 * var(--lg-pad)));
   }
 
   .playground__dock[data-labels] > .playground__dock-search {

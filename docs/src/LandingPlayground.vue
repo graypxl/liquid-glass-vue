@@ -134,6 +134,7 @@ function changeDock(change: () => void) {
       <div
         ref="dock" class="playground__dock"
         :data-labels="showLabels ? '' : undefined"
+        :data-tab-count="dockItems.length"
         :style="{ '--playground-tab-count': dockItems.length }"
       >
         <GlassNav

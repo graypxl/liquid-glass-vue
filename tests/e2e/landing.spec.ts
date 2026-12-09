@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { sheetTopFraction } from './sheet-geometry';
 
 const { name: packageName } = JSON.parse(readFileSync(new URL('../../packages/vue/package.json', import.meta.url), 'utf8')) as { name: string };
 
@@ -151,6 +152,7 @@ test('the responsive homepage fits both narrow viewports including its native vi
 });
 
 test('Playground keeps wallpaper dates inside their card across layout breakpoints', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 735, height: 1000 });
   await page.goto('/#refraction');
   const playground = page.locator('.playground');
@@ -182,7 +184,10 @@ test('Playground keeps wallpaper dates inside their card across layout breakpoin
   await playground.getByRole('button', { name: 'Open playground sheet' }).click();
   const sheet = page.getByRole('dialog', { name: 'Playground sheet' });
   await expect(sheet).toBeVisible();
-  await sheet.getByRole('button', { name: 'Done' }).click();
+  await expect.poll(() => sheetTopFraction(sheet)).toBeCloseTo(0.5, 2);
+  const done = sheet.getByRole('button', { name: 'Done' });
+  await expect(done).toBeInViewport();
+  await done.click();
   await expect(sheet).toHaveCount(0);
 });
 
