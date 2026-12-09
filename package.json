@@ -1,0 +1,58 @@
+{
+  "name": "liquid-glass-vue-port",
+  "version": "0.2.1",
+  "description": "Liquid glass components with refraction and spring interactions for Vue 3",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/graypxl/liquid-glass-vue.git"
+  },
+  "homepage": "https://graypxl.github.io/liquid-glass-vue/",
+  "bugs": {
+    "url": "https://github.com/graypxl/liquid-glass-vue/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "types": "./dist/types/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/src/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "vite --config vite.docs.config.ts",
+    "build": "npm run build:lib && npm run build:docs",
+    "build:lib": "vite build --config vite.lib.config.ts && vue-tsc -p tsconfig.lib.json",
+    "prepack": "npm run build:lib",
+    "build:docs": "vite build --config vite.docs.config.ts",
+    "check": "vue-tsc --noEmit -p tsconfig.json",
+    "preview": "vite preview --config vite.docs.config.ts",
+    "test:e2e": "playwright test",
+    "test:showcase": "playwright test tests/e2e/showcase.spec.ts"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.0.0",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "typescript": "~5.7.3",
+    "vite": "^6.4.0",
+    "vue": "^3.5.0",
+    "vue-tsc": "^2.2.12"
+  }
+}

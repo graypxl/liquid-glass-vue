@@ -1,0 +1,26 @@
+{
+  "name": "liquid-glass-uni-weixin-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-showcase.mjs",
+    "predev:mp-weixin": "npm run sync",
+    "dev:mp-weixin": "uni -p mp-weixin",
+    "prebuild:mp-weixin": "npm run sync",
+    "build:mp-weixin": "uni build -p mp-weixin",
+    "test:mp-weixin": "npm run build:mp-weixin && node scripts/check-build.mjs"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "3.0.0-5030920261208002",
+    "@dcloudio/uni-components": "3.0.0-5030920261208002",
+    "@dcloudio/uni-mp-weixin": "3.0.0-5030920261208002",
+    "vue": "3.4.21"
+  },
+  "devDependencies": {
+    "@dcloudio/types": "3.4.31",
+    "@dcloudio/vite-plugin-uni": "3.0.0-5030920261208002",
+    "sharp": "0.34.5",
+    "typescript": "~5.7.3",
+    "vite": "5.2.8"
+  }
+}

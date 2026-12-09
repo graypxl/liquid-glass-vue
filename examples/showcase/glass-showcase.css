@@ -1,0 +1,731 @@
+/* Phone layout and demo presentation adapted from The Atom's MIT-licensed
+   Liquid Glass demo (zakisheriff/Liquid-Glass, 3d6fd4e). */
+@font-face {
+  font-family: Phone Inter;
+  src: url('./fonts/inter-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.phone-playground {
+  --stage-gutter: 24px;
+  --screen: #fff;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --hairline: rgb(0 0 0 / 0.08);
+  --display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Phone Inter', 'Helvetica Neue', Arial, sans-serif;
+  --text-font: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Phone Inter', 'Helvetica Neue', Arial, sans-serif;
+  --lg-font: var(--text-font);
+  min-height: 100dvh;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding-block: var(--stage-gutter);
+  overflow-x: clip;
+  background: #fff;
+  color: var(--text);
+  color-scheme: light;
+  font: 17px/1.47 var(--text-font);
+  letter-spacing: -0.022em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.phone-playground :where(*, ::before, ::after) { box-sizing: border-box; }
+
+/* Typed colors let the screen, scrim, and glass fade together. */
+@property --screen {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #fff;
+}
+
+@property --lg-fg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --lg-fill {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --lg-edge {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --lg-glow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --lg-tab-selection {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+.phone-playground .mock-app {
+  background: var(--screen);
+  transition: --screen 400ms ease, --lg-fg 400ms ease, --lg-fill 400ms ease,
+    --lg-edge 400ms ease, --lg-glow 400ms ease, --lg-tab-selection 400ms ease;
+}
+.phone-playground .mock-app[data-theme='dark'] {
+  --screen: #000;
+  --text: #f5f5f7;
+  --muted: #86868b;
+  --hairline: rgb(255 255 255 / 0.1);
+  color: var(--text);
+  color-scheme: dark;
+}
+
+:where(.phone-playground) .preview-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--lg-fg);
+}
+
+:where(.phone-playground) .preview-theme-toggle .lg-mirror__zoom > div:not([data-lg-copy]) {
+  display: none;
+}
+
+:where(.phone-playground) .device__top > .preview-theme-toggle {
+  gap: 4px;
+  margin-left: auto;
+  margin-right: 10px;
+}
+
+:where(.phone-playground) .device__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 6px;
+  color: var(--lg-fg);
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+:where(.phone-playground) .device__top > .device__me {
+  width: 36px;
+  height: 36px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--screen);
+  box-shadow: 0 0 0 1px var(--hairline), 0 2px 8px rgb(0 0 0 / 0.12);
+}
+
+:where(.phone-playground) .device {
+  position: relative;
+  flex: none;
+  width: 402px;
+  height: min(840px, calc(100dvh - 2 * var(--stage-gutter)));
+  padding: 8px;
+  border-radius: 64px;
+  /* Brushed titanium band with a black inner bezel */
+  background:
+    linear-gradient(#0b0b0c, #0b0b0c) padding-box,
+    linear-gradient(145deg, #8d8d92, #3a3a3d 22%, #c7c7cc 48%, #2f2f32 74%, #9a9aa0) border-box;
+  border: 3px solid transparent;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    0 28px 64px -28px rgb(0 0 0 / 0.22),
+    0 12px 24px -16px rgb(0 0 0 / 0.16);
+  text-align: left;
+}
+
+:where(.phone-playground) .device__button {
+  position: absolute;
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #6e6e73, #c7c7cc 50%, #6e6e73);
+}
+
+:where(.phone-playground) .device__button--action {
+  left: -6px;
+  top: 150px;
+  height: 34px;
+}
+
+:where(.phone-playground) .device__button--up {
+  left: -6px;
+  top: 210px;
+  height: 62px;
+}
+
+:where(.phone-playground) .device__button--down {
+  left: -6px;
+  top: 286px;
+  height: 62px;
+}
+
+:where(.phone-playground) .device__button--power {
+  right: -6px;
+  top: 236px;
+  height: 98px;
+}
+
+:where(.phone-playground) .device__screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 54px;
+  background: var(--screen);
+  isolation: isolate;
+}
+
+:where(.phone-playground) .device__title,
+:where(.phone-playground) .device__brand,
+:where(.phone-playground) .home__row-button,
+:where(.phone-playground) .home__text span,
+:where(.phone-playground) .home__time,
+:where(.phone-playground) .page__heading,
+:where(.phone-playground) .page__heading span,
+:where(.phone-playground) .page__row,
+:where(.phone-playground) .page__empty {
+  transition: color 400ms ease;
+}
+
+:where(.phone-playground) .status {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 54px;
+  padding: 4px 30px 0 40px;
+  color: var(--text);
+  pointer-events: none;
+}
+
+:where(.phone-playground) .status__time {
+  font-family: var(--text-font);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.phone-playground) .status__island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  width: 124px;
+  height: 36px;
+  margin-left: -62px;
+  border-radius: 20px;
+  background: #000;
+}
+
+:where(.phone-playground) .status__icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+:where(.phone-playground) .device__feed {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding: 118px 16px 116px;
+  scrollbar-width: none;
+}
+
+:where(.phone-playground) .device__feed::-webkit-scrollbar {
+  display: none;
+}
+
+:where(.phone-playground) .device__top {
+  position: absolute;
+  top: 58px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+:where(.phone-playground) .device__title {
+  margin: 0 0 0 6px;
+  color: var(--lg-fg);
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+:where(.phone-playground) .mock-app::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 118px;
+  background: linear-gradient(var(--screen) 62%, color-mix(in srgb, var(--screen) 0%, transparent));
+  pointer-events: none;
+}
+
+:where(.phone-playground) .device__bottom {
+  --gap: 10px;
+  --bar: 68px;
+  --full: 100%;
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 22px;
+  height: var(--bar);
+  z-index: 2;
+  container-type: inline-size;
+}
+
+:where(.phone-playground) .device__tabs.lg-glass {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--full);
+  height: var(--bar);
+}
+
+:where(.phone-playground) .app-tabs.lg-glass {
+  border-radius: 999px;
+}
+
+:where(.phone-playground) .app-tabs::after {
+  display: none;
+}
+
+:where(.phone-playground) .app-tabs .lg-track__glass {
+  display: none;
+}
+
+:where(.phone-playground) .device__tabs .lg-nav {
+  --lg-item-w: 0px;
+  width: 100%;
+}
+
+:where(.phone-playground) .mock-app {
+  position: absolute;
+  inset: 0;
+}
+
+:where(.phone-playground) .mock-app .device__bottom {
+  width: min(calc(var(--bar) * 258 / 68), calc(100% - 28px));
+  left: 50%;
+  right: auto;
+  bottom: 26px;
+  transform: translateX(-50%);
+}
+
+:where(.phone-playground) .mock-app .device__feed {
+  padding-top: 124px;
+  overscroll-behavior: contain;
+}
+
+:where(.phone-playground) .home__grid {
+  --gap: 12px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, auto);
+  /* Two whole columns, and the third cut off by the screen edge. */
+  grid-auto-columns: calc((100% - var(--gap)) / 2.32);
+  gap: var(--gap);
+  margin-right: -16px;
+}
+
+:where(.phone-playground) .mock-app .device__feed {
+  overflow-x: hidden;
+}
+
+:where(.phone-playground) .mock-app .device__feed:has(> .home) {
+  /* clip, not hidden: nothing (not even focus or script) can scroll it. */
+  overflow: clip;
+}
+
+:where(.phone-playground) .home__widget.home__widget--picture {
+  width: 100%;
+  height: auto;
+  padding: 0;
+  overflow: visible;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.1));
+}
+
+:where(.phone-playground) .home__widget {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 1;
+  padding: 13px;
+  overflow: hidden;
+  border-radius: 24px;
+  color: #fff;
+  box-shadow: 0 10px 22px -14px rgb(0 0 0 / 0.45), inset 0 0 0 0.5px rgb(255 255 255 / 0.12);
+}
+
+:where(.phone-playground) .home__widget.home__widget--album {
+  justify-content: flex-end;
+  align-items: center;
+  border-radius: 22%;
+  text-align: center;
+  background: #2b3a44;
+}
+
+:where(.phone-playground) .home__widget--album img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:where(.phone-playground) .home__widget--album::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 45%, rgb(0 0 0 / 0.55));
+}
+
+:where(.phone-playground) .home__widget--album > :not(img) {
+  position: relative;
+  z-index: 1;
+}
+
+:where(.phone-playground) .home__widget.home__widget--rings {
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 12px 10px;
+  border-radius: 22%;
+  background: #fff;
+  color: #1d1d1f;
+  box-shadow: 0 8px 14px rgb(0 0 0 / 0.1);
+}
+
+:where(.phone-playground) .home__widget--rings svg {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: round;
+  /* Arcs start at twelve o'clock. */
+  transform: rotate(-90deg);
+}
+
+:where(.phone-playground) .home__ring-track {
+  stroke: rgb(0 0 0 / 0.06);
+}
+
+:where(.phone-playground) .home__rings-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+:where(.phone-playground) .home__widget > :not([aria-hidden]) {
+  position: relative;
+  z-index: 1;
+}
+
+:where(.phone-playground) .home__label {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.72;
+}
+
+:where(.phone-playground) .home__value {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+:where(.phone-playground) .home__list {
+  display: grid;
+  gap: 0;
+  margin: 10px 0 0;
+  /* Later rows fade out, so the list reads as continuing below. */
+  -webkit-mask-image: linear-gradient(#000 48%, transparent 96%);
+  mask-image: linear-gradient(#000 48%, transparent 96%);
+  padding: 0;
+  list-style: none;
+}
+
+:where(.phone-playground) .home__row-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: var(--lg-fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(.phone-playground) .home__row-button:active {
+  background: color-mix(in srgb, var(--lg-fg) 6%, transparent);
+}
+
+:where(.phone-playground) .home__avatar,
+:where(.phone-playground) .page__icon,
+:where(.phone-playground) .page__tile-art,
+:where(.phone-playground) .device__me {
+  display: block;
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+:where(.phone-playground) :is(.home__avatar, .page__icon, .page__tile-art, .device__me) img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+:where(.phone-playground) :is(.home__avatar, .page__icon, .page__tile-art, .device__me)[data-round] img {
+  border-radius: 50%;
+}
+
+:where(.phone-playground) :is(.home__avatar, .page__icon, .page__tile-art, .device__me)[data-photo] img {
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+:where(.phone-playground) .home__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+:where(.phone-playground) .home__text strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+:where(.phone-playground) .home__text span {
+  overflow: hidden;
+  color: var(--lg-fg-muted);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where(.phone-playground) .home__text span[data-unread] {
+  color: var(--lg-fg);
+  font-weight: 500;
+}
+
+:where(.phone-playground) .home__time {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-top: 4px;
+  color: var(--lg-fg-muted);
+  font-size: 12px;
+}
+
+:where(.phone-playground) .home__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0a84ff;
+}
+
+:where(.phone-playground) .page__heading {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 22px 4px 10px;
+  color: var(--lg-fg);
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+:where(.phone-playground) .page > .page__heading:first-child,
+:where(.phone-playground) .mock__search + .page__heading {
+  margin-top: 2px;
+}
+
+:where(.phone-playground) .page__heading span {
+  color: var(--lg-fg-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+:where(.phone-playground) .page__list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(.phone-playground) .page__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 4px;
+  color: var(--lg-fg);
+}
+
+:where(.phone-playground) .page__empty {
+  margin: 8px 4px;
+  color: var(--lg-fg-muted);
+  font-size: 14px;
+}
+
+:where(.phone-playground) .page__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+:where(.phone-playground) .page__browse {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+:where(.phone-playground) .page__tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 104px;
+  padding: 14px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 22px;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -14px rgb(0 0 0 / 0.45);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(.phone-playground) .page__tile:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+:where(.phone-playground) .page__tile-art {
+  width: 38px;
+  height: 38px;
+}
+
+:where(.phone-playground) .page__tile strong {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+:where(.phone-playground) .mock__card {
+  position: relative;
+  min-width: 0;
+}
+
+:where(.phone-playground) .mock__tile {
+  display: block;
+  width: 100%;
+  height: 180px;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  cursor: pointer;
+  transition: filter 240ms ease;
+}
+
+:where(.phone-playground) .mock__tile:active {
+  filter: brightness(1.12);
+}
+
+:where(.phone-playground) .mock__card--feature {
+  margin-bottom: 14px;
+}
+
+:where(.phone-playground) .mock__card--feature .mock__tile {
+  height: 228px;
+}
+
+:where(.phone-playground) .mock__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+}
+
+:where(.phone-playground) .mock__save.lg-button {
+  --lg-glass-fill: rgb(255 255 255 / 0.18);
+  --lg-h: 32px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: white;
+}
+
+:where(.phone-playground) .mock__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+:where(.phone-playground) .mock__preview {
+  height: 360px;
+  border-radius: 24px;
+  margin: 18px 0;
+}
+
+:where(.phone-playground) .mock__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 430px) {
+  .phone-playground { --stage-gutter: 0px; }
+  .phone-playground .device { width: min(402px, calc(100vw + 12px)); }
+}
+
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .phone-playground .mock-app .device__feed {
+    overscroll-behavior: auto;
+    touch-action: pan-y;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-playground .mock-app,
+  .phone-playground .device__title,
+  .phone-playground .device__brand,
+  .phone-playground .mock__tile { transition: none; }
+}

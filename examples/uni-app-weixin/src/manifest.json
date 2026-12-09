@@ -1,0 +1,19 @@
+{
+  "name": "Liquid Glass 手机案例",
+  "appid": "",
+  "description": "The Atom's phone demo for the WeChat Mini Program runtime",
+  "versionName": "0.1.0",
+  "versionCode": "1",
+  "vueVersion": "3",
+  "mp-weixin": {
+    "appid": "touristappid",
+    "darkmode": true,
+    "themeLocation": "theme.json",
+    "packOptions": {
+      "include": [{ "type": "folder", "value": "static/showcase" }]
+    },
+    "setting": {
+      "urlCheck": true
+    }
+  }
+}

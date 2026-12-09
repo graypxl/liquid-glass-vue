@@ -1,0 +1,220 @@
+/* Homepage composition adapted from Liquid Glass (MIT, 3d6fd4e). */
+.hero {
+  position: relative;
+  padding: 132px 16px 72px;
+  overflow-x: clip;
+  overflow-y: visible;
+  text-align: center;
+}
+
+.hero__title {
+  position: relative;
+  z-index: 60;
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(36px, 5.2vw, 64px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  cursor: default;
+}
+
+.hero__title-text {
+  display: inline-block;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.hero__title-by {
+  display: block;
+}
+
+.sprinkle__word {
+  white-space: nowrap;
+}
+
+[data-ch] {
+  position: relative;
+}
+
+[data-ch][data-pop] {
+  animation: sprinkle-letter 1100ms ease both;
+}
+
+.sprinkle__sticker {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 1.05em;
+  height: 1.05em;
+  object-fit: contain;
+  pointer-events: none;
+  animation: sprinkle-pop 1100ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+@keyframes sprinkle-letter {
+  0%, 100% { color: inherit; }
+  8%, 82% { color: transparent; }
+}
+
+@keyframes sprinkle-pop {
+  0% { opacity: 0; filter: blur(6px); transform: translate(-50%, -50%) scale(0.2) rotate(calc(var(--tilt) * -1)); }
+  14% { opacity: 1; filter: none; transform: translate(-50%, -50%) scale(1.25) rotate(var(--tilt)); }
+  26%, 72% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(var(--tilt)); }
+  100% { opacity: 0; transform: translate(-50%, -62%) scale(0.5) rotate(var(--tilt)); }
+}
+
+.hero__lede {
+  max-width: 60em;
+  margin: 10px auto 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.hero__install {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* Fit the longer local package command alongside the prompt at desktop widths. */
+@media (min-width: 730px) {
+  .hero__install { flex-wrap: nowrap; }
+  .hero__install .install__command { min-width: 0; }
+  .hero__install > .lg-button { flex: none; }
+}
+
+@media (730px <= width <= 860px) {
+  .hero__install .install__command { font-size: 12px; }
+}
+
+.hero__ctas {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.hero__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 56px;
+}
+
+.hero__hint {
+  max-width: 34em;
+  margin: 20px auto 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* Blurred phones behind the hero device, peeking out either side. */
+.hero__phones {
+  position: relative;
+  flex: none;
+  isolation: isolate;
+  /* Close enough that the swung-back phones visibly foreshorten, like Wabi. */
+  perspective: 1000px;
+}
+
+.device--ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  /* Same app on the phones behind, swung back on a curve and well out of
+     focus, fading out towards the bottom like a product shot. */
+  filter: blur(9px) saturate(0.9);
+  opacity: 0.55;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 40%, transparent 92%);
+  mask-image: linear-gradient(#000 40%, transparent 92%);
+}
+
+/* Outer edges recede, so the pair reads as a fan around the live phone. */
+.device--ghost-left {
+  transform-origin: right center;
+  transform: translate3d(-64%, 0, -150px) rotateY(-36deg);
+}
+
+.device--ghost-right {
+  transform-origin: left center;
+  transform: translate3d(64%, 0, -150px) rotateY(36deg);
+}
+
+
+.hero__phones.phone-playground {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+}
+
+.hero__phones > .phone-playground {
+  display: contents;
+}
+
+.hero__phones.phone-playground .device {
+  width: 402px;
+  height: 840px;
+}
+
+.hero__phones .device--ghost {
+  position: absolute;
+}
+
+.hero__phones .device--ghost .device__feed {
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  /* GitHub and Support across the full row, npm and Docs paired between. */
+  .hero__ctas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 340px);
+    margin-inline: auto;
+  }
+
+  .hero__ctas > :first-child,
+  .hero__ctas > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .hero__stage {
+    margin-top: 36px;
+  }
+
+  /* Like a product shot: the full-size phone and its blurred companions,
+     shrunk together, so the side phones peek out on both edges. */
+  .hero__phones {
+    --phone-scale: 0.6;
+    transform: scale(var(--phone-scale));
+    transform-origin: top center;
+    /* Give back the height the scale frees up. */
+    margin-bottom: calc(-840px * (1 - var(--phone-scale)));
+  }
+
+}
+
+@media (max-width: 360px) {
+  .hero__phones {
+    --phone-scale: 0.54;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: max(112px, 24vh);
+  }
+}

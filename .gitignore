@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-docs/
+.DS_Store
+examples/uni-app/src/uni_modules/
+examples/uni-app/src/showcase/
+examples/uni-app-weixin/src/generated/
+examples/uni-app-weixin/src/static/showcase/
+/*.tgz
+test-results/
+playwright-report/
+.npmrc
+.env
+.env.*

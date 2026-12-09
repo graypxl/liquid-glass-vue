@@ -1,0 +1,27 @@
+{
+  "id": "atom-glass-nav",
+  "displayName": "Liquid Glass for Vue 3",
+  "version": "0.2.1",
+  "description": "The Atom-style Liquid Glass controls for uni-app Vue 3 H5.",
+  "keywords": [
+    "liquid-glass",
+    "vue3",
+    "tabbar",
+    "h5"
+  ],
+  "engines": {
+    "HBuilderX": "^5.0.0"
+  },
+  "dcloudext": {
+    "type": "component-vue",
+    "declaration": {
+      "ads": "None",
+      "data": "None",
+      "permissions": "None"
+    }
+  },
+  "uni_modules": {
+    "dependencies": [],
+    "encrypt": []
+  }
+}

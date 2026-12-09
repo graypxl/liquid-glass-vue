@@ -1,0 +1,10 @@
+{
+  "light": {
+    "navigationTextStyle": "black",
+    "navigationBackgroundColor": "#ffffff"
+  },
+  "dark": {
+    "navigationTextStyle": "white",
+    "navigationBackgroundColor": "#000000"
+  }
+}
