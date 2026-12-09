@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { GlassSwitch } from '../../src';
+import { GlassSwitch } from '../../packages/vue/src';
 import { icon } from './icons';
 import { examples } from './examples';
 

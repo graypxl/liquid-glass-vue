@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
-const { name: packageName } = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as { name: string };
+const { name: packageName } = JSON.parse(readFileSync(new URL('../../packages/vue/package.json', import.meta.url), 'utf8')) as { name: string };
 
 test.use({ colorScheme: 'light', viewport: { width: 1440, height: 1000 } });
 

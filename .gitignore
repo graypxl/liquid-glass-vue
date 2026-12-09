@@ -4,6 +4,7 @@ dist-docs/
 .DS_Store
 examples/uni-app/src/uni_modules/
 examples/uni-app/src/showcase/
+examples/uni-app/src/static/glass-gallery/
 examples/uni-app-weixin/src/generated/
 examples/uni-app-weixin/src/static/showcase/
 /*.tgz

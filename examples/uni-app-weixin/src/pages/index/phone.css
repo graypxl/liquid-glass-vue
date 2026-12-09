@@ -4,7 +4,7 @@ page {
   overflow: hidden;
 }
 
-.atom-phone {
+.showcase-phone {
   --phone-bg: #fff;
   --phone-ink: #1d1d1f;
   --phone-muted: #6e6e73;
@@ -19,7 +19,7 @@ page {
   transition: background-color 400ms ease, color 400ms ease;
 }
 
-.atom-phone--dark {
+.showcase-phone--dark {
   --phone-bg: #000;
   --phone-ink: #f5f5f7;
   --phone-muted: #86868b;
@@ -242,5 +242,5 @@ page {
 .palette-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .atom-phone { transition: none; }
+  .showcase-phone { transition: none; }
 }

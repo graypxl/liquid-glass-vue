@@ -1,5 +1,5 @@
 import { guides, quickStart } from './guide';
-import { installCommand, npmPackageUrl } from './install-command';
+import { installCommand, npmPackageUrl, sourceUrl, uniInstallCommand, uniModulePath } from './install-command';
 
 const cell = (text: string) => text.replace(/\|/g, '\\|');
 
@@ -22,23 +22,26 @@ function printGuide(guide: (typeof guides)[number]) {
 export const referenceText = {
   '/docs.md': [
     '# Liquid Glass for Vue 3',
-    'MIT-licensed liquid glass controls for Vue 3 and uni-app Vue 3 H5.',
+    'MIT-licensed liquid glass controls for Vue 3 and classic uni-app Vue 3.',
     '## Install',
+    '### Vue 3',
     '```sh\n' + installCommand + '\n```',
-    'Package: [@graypxl/liquid-glass-vue on npm](' + npmPackageUrl + ').',
-    'For uni-app H5, copy `uni_modules/atom-glass-nav` into the app and use easycom tags.',
+    'Requires Vue 3.5.2 or later. Import `@graypxl/liquid-glass-vue/styles.css` once at your app entry. [Vue package on npm](' + npmPackageUrl + ').',
+    '### uni-app Vue 3',
+    'Run `' + uniInstallCommand + '` in the [source repository](' + sourceUrl + '). Copy `' + uniModulePath + '` into the app’s `uni_modules` directory and use the `glass-*` tags with easycom.',
+    'H5 loads the browser renderer and its styles. The same build includes native WeChat components as a candidate for device testing.',
     '## Quick start',
     '```vue\n' + quickStart + '\n```',
     ...guides.map(printGuide),
   ].join('\n\n') + '\n',
   '/llms.txt': [
     '# Liquid Glass for Vue 3',
-    '> MIT-licensed liquid glass components for Vue 3 and uni-app Vue 3 H5.',
+    '> MIT-licensed liquid glass components for Vue 3 and classic uni-app Vue 3.',
     '## Documentation',
-    '- [Interactive documentation](/docs/)',
-    '- [Full component API and examples in Markdown](/docs.md)',
+    '- [Interactive documentation](./docs/)',
+    '- [Full component API and examples in Markdown](./docs.md)',
     '',
     'Components: ' + guides.map(guide => guide.name).join(', ') + '.',
-    'Default exports for the uni-app H5 demo are discovered from the uni_modules directory by easycom.',
+    'The uni-app plugin build provides easycom tags for H5 and a native WeChat candidate.',
   ].join('\n') + '\n',
 } as const;

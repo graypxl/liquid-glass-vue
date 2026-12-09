@@ -1,9 +1,11 @@
-<script setup lang="ts">
-import { onLaunch } from '@dcloudio/uni-app';
-
-onLaunch(() => {
-  document.documentElement.style.colorScheme = 'light dark';
-});
+<script lang="ts">
+export default {
+  // #ifdef H5
+  onLaunch() {
+    document.documentElement.style.colorScheme = 'light dark';
+  },
+  // #endif
+};
 </script>
 
 <style>

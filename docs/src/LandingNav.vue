@@ -1,11 +1,16 @@
 <script setup lang="ts">
-import { h, onBeforeUnmount, onMounted, ref } from 'vue';
-import { GlassButton, useRefraction } from '../../src';
+import { computed, h, onBeforeUnmount, onMounted, ref } from 'vue';
+import { GlassButton, useRefraction } from '../../packages/vue/src';
 import { brand, icon } from './icons';
 import { landingLinks } from './landing-links';
+import { isChinese, tr } from './landing-locale';
 
 defineProps<{ mode: 'light' | 'dark' }>();
 defineEmits<{ toggleTheme: [] }>();
+
+const locationSuffix = ref(location.search + location.hash);
+const alternateLanguagePath = isChinese ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}zh/`;
+const alternateLanguageUrl = computed(() => alternateLanguagePath + locationSuffix.value);
 
 const bar = ref<HTMLDivElement | null>(null);
 const brandLabel = ref<HTMLSpanElement | null>(null);
@@ -77,7 +82,10 @@ onMounted(() => {
   const { signal } = events;
   window.addEventListener('scroll', schedule, { passive: true, signal });
   window.addEventListener('scrollend', schedule, { signal });
-  window.addEventListener('hashchange', schedule, { signal });
+  window.addEventListener('hashchange', () => {
+    locationSuffix.value = location.search + location.hash;
+    schedule();
+  }, { signal });
   window.addEventListener('resize', resize, { signal });
   void document.fonts.ready.then(() => {
     if (!signal.aborted) resize();
@@ -101,28 +109,33 @@ onBeforeUnmount(() => stop?.());
 <template>
   <header class="nav-wrap">
     <div ref="bar" class="lg-glass lg-glass--host nav">
-      <a class="nav__brand" href="#top" aria-label="Liquid Glass home">
+      <a class="nav__brand" href="#top" :aria-label="tr('Liquid Glass home', 'Liquid Glass 首页')">
         <span ref="brandLabel">Liquid Glass</span>
       </a>
-      <nav class="nav__links" aria-label="Sections">
-        <a href="#components">Components</a>
-        <a href="#refraction">Playground</a>
+      <nav class="nav__links" :aria-label="tr('Sections', '页面导航')">
+        <a href="#components">{{ tr('Components', '组件') }}</a>
+        <a href="#refraction">{{ tr('Playground', '交互演示') }}</a>
       </nav>
       <div class="nav__actions">
         <GlassButton
           size="sm" class="nav__theme" :data-mode="mode" :icon="themeIcons"
-          :aria-label="mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+          :aria-label="mode === 'dark' ? tr('Switch to light mode', '切换为浅色模式') : tr('Switch to dark mode', '切换为深色模式')"
           @click="$emit('toggleTheme')"
         />
         <GlassButton
           size="sm" class="nav__github" aria-label="GitHub" :icon="brand('github', 18)"
           :href="landingLinks.github" target="_blank"
         />
-        <GlassButton size="sm" variant="filled" href="#install">Install</GlassButton>
         <GlassButton
-          size="sm" variant="filled" tint="#ff375f" class="nav__donate"
-          :href="landingLinks.support" :disabled="!landingLinks.support" target="_blank"
-        >Support</GlassButton>
+          size="sm" class="nav__locale" :href="alternateLanguageUrl" :hreflang="isChinese ? 'en' : 'zh-CN'"
+          :lang="isChinese ? 'en' : 'zh-CN'" rel="alternate"
+          :aria-label="tr('Switch to Simplified Chinese', '切换至英语')"
+        >{{ tr('中文', 'English') }}</GlassButton>
+        <GlassButton size="sm" variant="filled" href="#install">{{ tr('Install', '安装') }}</GlassButton>
+        <GlassButton
+          v-if="landingLinks.support" size="sm" variant="filled" tint="#ff375f" class="nav__donate"
+          :href="landingLinks.support" target="_blank" rel="noreferrer"
+        >{{ tr('Support', '支持') }}</GlassButton>
       </div>
     </div>
   </header>

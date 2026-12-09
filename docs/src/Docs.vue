@@ -6,7 +6,7 @@ import CodeBlock from './CodeBlock.vue';
 import DocsNav from './DocsNav.vue';
 import DocsPreview from './DocsPreview.vue';
 import { guides, quickStart } from './guide';
-import { installCommand } from './install-command';
+import { installCommand, sourceUrl, uniInstallCommand, uniModulePath } from './install-command';
 import { FAQS, PERFORMANCE } from './upstream/docs';
 
 type Theme = 'light' | 'dark';
@@ -54,9 +54,11 @@ onMounted(async () => {
     <section id="quick-start">
       <h2>Add liquid glass to your app</h2>
       <CodeBlock :code="installCommand" label="install command" />
-      <p>Requires Vue 3.5.2 or later in Vue 3. Import the stylesheet once at your app entry. For uni-app H5, copy
-        <code>uni_modules/atom-glass-nav</code> into your project and use the <code>glass-*</code> components with easycom.</p>
+      <p>For Vue 3.5.2 or later, install the npm package and import <code>@graypxl/liquid-glass-vue/styles.css</code> once at your app entry.</p>
       <CodeBlock :code="quickStart" label="quick start code" />
+      <p>For classic uni-app Vue 3, run <code>{{ uniInstallCommand }}</code> in the <a :href="sourceUrl">source repository</a>.
+        Copy <code>{{ uniModulePath }}</code> into your app's <code>uni_modules</code> directory and use the <code>glass-*</code> tags with easycom.
+        H5 loads the browser renderer and its styles. The same build includes native WeChat and Alipay components for mini program testing.</p>
     </section>
     <section id="api">
       <h2>Liquid glass components</h2>

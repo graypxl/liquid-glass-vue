@@ -164,7 +164,7 @@ function showInArchive(palette: Palette) {
 </script>
 
 <template>
-  <view class="atom-phone" :class="{ 'atom-phone--dark': dark }">
+  <view class="showcase-phone" :class="{ 'showcase-phone--dark': dark }">
     <view class="phone-header" :style="{
       top: layout.headerTop + 'px', height: layout.headerHeight + 'px', right: layout.headerRight + 'px',
     }">

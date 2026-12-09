@@ -1,0 +1,47 @@
+name: Verify component packages
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-packages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browsers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            examples/uni-app/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix examples/uni-app
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run check
+      - run: npm run build
+      - run: npm run test:e2e
+
+  mini-program-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: examples/uni-app/package-lock.json
+      - run: npm ci --prefix examples/uni-app
+      - run: npm run build:uni-app
+      - run: npm --prefix examples/uni-app run build:mp-weixin
+      - run: npm run test:package
+      - run: npm --prefix examples/uni-app run build:mp-alipay
+      - run: npm run test:package -- examples/uni-app/dist/build/mp-alipay

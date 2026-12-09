@@ -1,4 +1,3 @@
-/* @zakisheriff/liquid-glass — tokens and the core glass material */
 
 :where(:root, [data-theme='light']) {
   --lg-fg: rgb(0 0 0 / 0.88);

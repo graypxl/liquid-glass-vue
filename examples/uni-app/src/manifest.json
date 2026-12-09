@@ -1,9 +1,22 @@
 {
-  "name": "Liquid Glass Vue 3",
+  "name": "Liquid Glass for uni-app",
   "appid": "",
-  "description": "GlassNav reference for uni-app Vue 3 H5",
+  "description": "Liquid Glass component gallery for uni-app H5, WeChat, and Alipay",
   "versionName": "0.1.0",
   "versionCode": "1",
   "vueVersion": "3",
-  "h5": { "router": { "mode": "hash" } }
+  "h5": {
+    "router": {
+      "mode": "hash"
+    }
+  },
+  "mp-weixin": {
+    "appid": "touristappid",
+    "setting": {
+      "urlCheck": true
+    }
+  },
+  "mp-alipay": {
+    "usingComponents": true
+  }
 }

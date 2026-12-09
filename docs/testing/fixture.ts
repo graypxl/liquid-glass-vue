@@ -1,6 +1,6 @@
 import { createApp, defineComponent, h, ref } from 'vue';
-import { GlassButton, GlassNav, GlassSheet } from '../../src';
-import { attachRefraction, whenBaked } from '../../uni_modules/atom-glass-nav/engine/refraction';
+import { GlassButton, GlassNav, GlassSheet } from '../../packages/vue/src';
+import { attachRefraction, whenBaked } from '../../packages/web/engine/refraction';
 
 declare global {
   interface Window {

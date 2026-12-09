@@ -1,7 +1,6 @@
 import { snippets } from './snippets';
 export { quickStart } from './snippets';
 
-// Guide structure adapted from The Atom's MIT-licensed documentation.
 type Prop = { name: string; type: string; default?: string; description: string };
 type Example = { title: string; code: string };
 type Guide = {

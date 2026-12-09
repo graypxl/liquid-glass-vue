@@ -5,4 +5,4 @@ export {
   GlassSwitch,
   useRefraction,
   type GlassNavItem,
-} from '../../src';
+} from '../../packages/vue/src';

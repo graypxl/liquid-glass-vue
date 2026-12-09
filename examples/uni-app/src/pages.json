@@ -1,7 +1,27 @@
 {
-  "easycom": { "autoscan": true },
   "pages": [
-    { "path": "pages/index/index", "style": { "navigationStyle": "custom" } },
-    { "path": "pages/showcase/index", "style": { "navigationStyle": "custom" } }
-  ]
+    // #ifdef H5
+    {
+      "path": "pages/index/index",
+      "style": { "navigationBarTitleText": "Liquid Glass Vue 3", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/showcase/index",
+      "style": { "navigationBarTitleText": "Glass Playground", "navigationStyle": "custom" }
+    },
+    // #endif
+    {
+      "path": "pages/components/index",
+      "style": {
+        "navigationBarTitleText": "Liquid Glass",
+        "navigationStyle": "custom",
+        "mp-alipay": {
+          "defaultTitle": "",
+          "transparentTitle": "always",
+          "titlePenetrate": "YES"
+        }
+      }
+    }
+  ],
+  "easycom": { "autoscan": true }
 }

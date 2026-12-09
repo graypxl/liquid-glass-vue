@@ -3,7 +3,7 @@ import {
   GlassButton, GlassCard, GlassInput, GlassMenu, GlassNav,
   GlassSegmented, GlassSheet, GlassSlider, GlassSwitch,
   type GlassButtonProps, type GlassNavItem, type GlassSliderProps,
-} from '../../src';
+} from '../../packages/vue/src';
 import { icon } from './icons';
 
 type DemoButtonProps = Pick<GlassButtonProps, 'variant' | 'size' | 'icon' | 'tint' | 'destructive' | 'onClick'> & { disabled?: boolean };

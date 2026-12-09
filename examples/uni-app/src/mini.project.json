@@ -1,0 +1,12 @@
+{
+  "format": 2,
+  "component2": true,
+  "enableAppxNg": true,
+  "enableDistFileMinify": false,
+  "enableParallelLoader": false,
+  "compileOptions": {
+    "component2": true,
+    "transpile": { "script": { "ignore": [] } }
+  },
+  "projectname": "Liquid Glass Gallery"
+}

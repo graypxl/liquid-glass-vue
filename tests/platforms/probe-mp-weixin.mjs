@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { constants } from 'node:fs';
 import { cp, mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { defaultPluginPath, pluginId } from '../../scripts/build-uni-app.mjs';
 
 const uniVersion = '3.0.0-5030920261208002';
 const expectedVersions = {
@@ -13,7 +13,7 @@ const expectedVersions = {
   vue: '3.4.21',
   vite: '5.2.8',
 };
-const componentModule = 'uni_modules/atom-glass-nav';
+const componentModule = 'uni_modules/' + pluginId;
 const cases = [
   {
     name: 'button',
@@ -67,7 +67,6 @@ if (!dependencyProject || !workDirectory || process.argv.length !== 4) {
   throw new Error('Usage: node tests/platforms/probe-mp-weixin.mjs <dependency-project> <work-directory>');
 }
 
-const repository = fileURLToPath(new URL('../..', import.meta.url));
 const dependencyPath = resolve(dependencyProject);
 const workPath = resolve(workDirectory);
 const readJson = async (file) => JSON.parse(await readFile(file, 'utf8'));
@@ -92,7 +91,7 @@ await cp(join(dependencyPath, 'node_modules'), join(project, 'node_modules'), {
   verbatimSymlinks: true,
   mode: constants.COPYFILE_FICLONE,
 });
-await cp(join(repository, componentModule), join(source, componentModule), { recursive: true });
+await cp(defaultPluginPath, join(source, componentModule), { recursive: true });
 
 const { dependencies, devDependencies } = await readJson(join(dependencyPath, 'package.json'));
 await writeJson(join(project, 'package.json'), {

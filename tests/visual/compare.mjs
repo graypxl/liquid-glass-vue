@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
 
-const referenceURL = process.env.GLASS_REFERENCE_URL || 'https://liquidglass.theatom.lk/docs';
+const referenceURL = process.env.GLASS_REFERENCE_URL;
+if (!referenceURL) throw new Error('Set GLASS_REFERENCE_URL to the reference documentation URL.');
 const portURL = process.env.GLASS_PORT_URL || 'http://127.0.0.1:4337/docs/';
 const browser = await chromium.launch();
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watchPostEffect } from 'vue';
-import { GlassButton, GlassSwitch, SPRINGS, createSpring, usePress, useRefraction } from '../../src';
+import { GlassButton, GlassSwitch, SPRINGS, createSpring, usePress, useRefraction } from '../../packages/vue/src';
 import CodeBlock from './CodeBlock.vue';
 import DemoVideo from './DemoVideo.vue';
 import LandingPlayground from './LandingPlayground.vue';
@@ -9,6 +9,7 @@ import { icon } from './icons';
 import { mountLensOptics } from './landing-lens-optics';
 import { setupPrompt, quickSettings } from './landing-install';
 import { landingLinks } from './landing-links';
+import { isChinese, tr } from './landing-locale';
 
 const props = defineProps<{ part: 'video' | 'playground' | 'install'; mode: 'light' | 'dark' }>();
 const docs = `${import.meta.env.BASE_URL}docs/`;
@@ -139,19 +140,19 @@ onBeforeUnmount(() => {
 <template>
   <section v-if="part === 'video'" id="demo" class="showreel" aria-labelledby="showreel-title">
     <header class="section-head">
-      <h2 id="showreel-title">Demo Video</h2>
+      <h2 id="showreel-title">{{ tr('Demo Video', '演示视频') }}</h2>
     </header>
-    <DemoVideo />
+    <DemoVideo :label="isChinese ? 'Liquid Glass 交互录屏，演示按钮、滑块、开关、标签栏、菜单和底部弹层' : undefined" />
   </section>
 
   <section v-else-if="part === 'playground'" id="refraction" class="lens-section" aria-labelledby="lens-section-title">
     <header class="section-head">
-      <h2 id="lens-section-title">Playground</h2>
+      <h2 id="lens-section-title">{{ tr('Playground', '交互演示') }}</h2>
     </header>
     <div ref="stage" class="lens-demo preview-scope" :data-theme="stageMode">
       <div class="preview-theme-toggle">
         <Sun />
-        <GlassSwitch :checked="dark ?? (stageMode === 'dark')" aria-label="Refraction dark mode" @change="setStageTheme" />
+        <GlassSwitch :checked="dark ?? (stageMode === 'dark')" :aria-label="tr('Refraction dark mode', '折射演示深色模式')" @change="setStageTheme" />
         <Moon />
       </div>
       <div ref="poster" class="lens-demo__poster" aria-hidden="true">
@@ -160,7 +161,7 @@ onBeforeUnmount(() => {
       </div>
       <div
         ref="lens" class="lg-glass lens-demo__lens" role="img" tabindex="0"
-        aria-label="Draggable Liquid Glass blob" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight"
+        :aria-label="tr('Draggable Liquid Glass blob', '可拖动的液态玻璃镜片')" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight"
       />
       <LandingPlayground :mode="stageMode" />
     </div>
@@ -168,18 +169,18 @@ onBeforeUnmount(() => {
 
   <section v-else id="install" class="install" aria-labelledby="install-section-title">
     <header class="section-head">
-      <h2 id="install-section-title">Get Started</h2>
+      <h2 id="install-section-title">{{ tr('Get Started', '快速开始') }}</h2>
     </header>
     <LandingInstallCommand />
-    <CodeBlock class="install__snippet" :data-snippet-theme="mode" :code="quickSettings" label="example component" />
+    <CodeBlock class="install__snippet" :data-snippet-theme="mode" :code="quickSettings" :label="tr('example component', '组件示例')" />
     <div class="install__links">
-      <a class="install__docs" :href="docs">Documentation →</a>
+      <a class="install__docs" :href="docs">{{ tr('Documentation →', '使用文档 →') }}</a>
       <GlassButton :href="landingLinks.npm" target="_blank" rel="noreferrer">npm</GlassButton>
       <GlassButton :href="landingLinks.github" target="_blank" rel="noreferrer">GitHub</GlassButton>
     </div>
 
     <div class="agent">
-      <header class="section-head"><h2>Prompt your AI agent.</h2></header>
+      <header class="section-head"><h2>{{ tr('Prompt your AI agent.', '让 AI 助手接入组件') }}</h2></header>
       <div class="agent__card">
         <div class="agent__bar">
           <span class="agent__label">Claude Code · Codex · Cursor · Copilot</span>
@@ -187,7 +188,7 @@ onBeforeUnmount(() => {
             size="sm" :variant="copied ? 'tinted' : 'filled'"
             :icon="icon(copied ? 'check-bold' : 'copy-bold', 16)"
             @click="copyPrompt"
-          >{{ copied ? 'Copied' : 'Copy prompt' }}</GlassButton>
+          >{{ copied ? tr('Copied', '已复制') : tr('Copy prompt', '复制提示词') }}</GlassButton>
         </div>
         <pre class="agent__prompt"><code>{{ setupPrompt }}</code></pre>
       </div>

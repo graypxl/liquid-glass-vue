@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue';
-import { GlassButton } from '../../src';
+import { GlassButton } from '../../packages/vue/src';
 import { highlight } from './highlight';
 import { icon } from './icons';
+import { tr } from './landing-locale';
 
 const props = withDefaults(defineProps<{ code: string; label?: string }>(), { label: 'code' });
 const tokens = computed(() => highlight(props.code));
@@ -30,7 +31,7 @@ onBeforeUnmount(() => clearTimeout(timer));
     <GlassButton
       class="code-block__copy" size="sm"
       :icon="icon(copied ? 'check-bold' : 'copy-bold', 15)"
-      :aria-label="copied ? 'Copied' : 'Copy ' + label"
+      :aria-label="copied ? tr('Copied', '已复制') : tr('Copy ' + label, '复制' + label)"
       @click="copy"
     />
   </div>

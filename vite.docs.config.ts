@@ -31,12 +31,18 @@ const referencePages: Plugin = {
 export default defineConfig({
   root: resolve('./docs'),
   plugins: [vue(), referencePages],
+  resolve: { dedupe: ['vue'] },
   server: { fs: { allow: [resolve('./')] } },
   build: {
     outDir: resolve('./dist-docs'),
     emptyOutDir: true,
     rollupOptions: {
-      input: [resolve('./docs/index.html'), resolve('./docs/docs/index.html'), resolve('./docs/playground/index.html')],
+      input: [
+        resolve('./docs/index.html'), resolve('./docs/zh/index.html'),
+        resolve('./docs/docs/index.html'),
+        resolve('./docs/playground/index.html'),
+        resolve('./docs/gallery/index.html'),
+      ],
     },
   },
 });

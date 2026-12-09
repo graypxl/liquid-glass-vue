@@ -1,0 +1,56 @@
+{
+  "id": "liquid-glass-vue",
+  "displayName": "Liquid Glass 液态玻璃组件",
+  "version": "1.0.0",
+  "description": "适用于 uni-app Vue 3 的九个液态玻璃组件，包含 H5 背景折射，以及微信、支付宝小程序的原生触摸交互。",
+  "keywords": [
+    "liquid-glass",
+    "vue3",
+    "tabbar",
+    "h5",
+    "mp-weixin",
+    "mp-alipay"
+  ],
+  "engines": {
+    "HBuilderX": "^5.0.0",
+    "uni-app": "^5.0.0"
+  },
+  "dcloudext": {
+    "type": "component-vue",
+    "darkmode": "√",
+    "widescreen": "√",
+    "sale": {
+      "regular": { "price": "0.00" }
+    },
+    "declaration": {
+      "ads": "无",
+      "data": "插件不采集数据，也不会向服务器发送数据。",
+      "permissions": "无"
+    }
+  },
+  "uni_modules": {
+    "dependencies": [],
+    "encrypt": [],
+    "platforms": {
+      "client": {
+        "uni-app": {
+          "vue": {
+            "vue2": "x",
+            "vue3": "√"
+          },
+          "web": {
+            "chrome": "√",
+            "safari": "√"
+          },
+          "mp": {
+            "weixin": "-",
+            "alipay": "-"
+          }
+        }
+      }
+    }
+  },
+  "repository": "https://github.com/graypxl/liquid-glass-vue",
+  "homepage": "https://graypxl.github.io/liquid-glass-vue/",
+  "license": "MIT"
+}

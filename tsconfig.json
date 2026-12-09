@@ -16,8 +16,9 @@
     ]
   },
   "include": [
-    "src",
-    "uni_modules",
+    "packages/core",
+    "packages/web",
+    "packages/vue/src",
     "docs/src",
     "vite.*.config.ts",
     "docs/testing",

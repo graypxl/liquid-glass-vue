@@ -1,13 +1,27 @@
-# 微信小程序静态兼容性探针
+# uni-app 发布包验证
 
-使用经典 uni-app Vue 3 CLI 为九个组件分别构建独立页面，保存编译日志、页面 WXML、页面 JavaScript 和组件产物。每个构建只导入一个目标组件及它依赖的模块。所有构建都在新建的临时项目中执行。
-
-准备一个已安装依赖的 uni-app CLI 项目。探针对 `@dcloudio/uni-app`、`@dcloudio/uni-components`、`@dcloudio/uni-mp-weixin`、`@dcloudio/vite-plugin-uni` 使用精确版本 `3.0.0-5030920261208002`，Vue 为 `3.4.21`，Vite 为 `5.2.8`。
+验证生成的 `uni_modules` 候选包，以及九组件示例的微信和支付宝生产编译结果。
 
 ```sh
-node tests/platforms/probe-mp-weixin.mjs /path/to/installed/uni-app /path/to/scratch
+npm ci --prefix examples/uni-app
+npm run build:uni-app
+npm --prefix examples/uni-app run build:mp-weixin
+npm run test:package
+npm --prefix examples/uni-app run build:mp-alipay
+npm run test:package -- examples/uni-app/dist/build/mp-alipay
 ```
 
-探针将依赖和当前仓库的 `atom-glass-nav` 源码复制到输出目录，再执行 `uni build -p mp-weixin --outDir <component-output>`。控制台汇报每个构建的退出码和文件字节数。用 `report.json` 核对页面的组件注册、标签和属性或事件绑定。组件模板缺失时，探针以非零状态退出。
+检查从 easycom 注册的九个组件均有非空的原生模板、样式和 JS，并确认小程序组件没有引入 Web 折射。可以把候选插件复制到仓库外的干净 uni-app Vue 3 工程，再检查其产物。
 
-页面 WXML 生成子组件标签，仅证明父页面编译出了调用。组件仍需生成自己的 WXML，再通过微信开发者工具或真机验证渲染、事件、手势及玻璃效果。探针不运行模拟器。
+```sh
+node tests/platforms/check-uni-app-build.mjs <mp-weixin产物> <安装的插件目录>
+node tests/platforms/check-uni-app-build.mjs <mp-alipay产物> <安装的插件目录> mp-alipay
+```
+
+如果需要逐个定位编译问题，可以使用原来的隔离探针。它会在临时工程内逐个独立编译候选插件的组件，保留页面和组件产物及编译日志。
+
+```sh
+node tests/platforms/probe-mp-weixin.mjs examples/uni-app <临时输出目录>
+```
+
+产物检查覆盖编译、注册和发布文件。手势、视觉、滚动及键盘仍需通过开发者工具和真机验收。原来的三页手机演示可以在 `examples/uni-app-weixin` 单独构建。

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { h } from 'vue';
-import { GlassButton } from '../../src';
+import { GlassButton } from '../../packages/vue/src';
 import { brand, icon } from './icons';
 import { landingLinks } from './landing-links';
 

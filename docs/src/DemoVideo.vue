@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
+defineProps<{ label?: string }>();
+
 const video = ref<HTMLVideoElement | null>(null);
 let observer: IntersectionObserver | undefined;
 onMounted(() => {
@@ -32,7 +34,7 @@ onBeforeUnmount(() => observer?.disconnect());
     playsinline
     controls
     preload="none"
-    aria-label="Screen recording of the Liquid Glass playground: buttons, sliders, switches, tab bar, menu and sheet in use"
+    :aria-label="label ?? 'Screen recording of the Liquid Glass playground: buttons, sliders, switches, tab bar, menu and sheet in use'"
   >
     <source src="/video/demo.webm" type='video/webm; codecs="av01.0.12M.08"' />
     <source src="/video/demo.mp4" type="video/mp4" />

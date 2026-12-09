@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { h, ref, watch } from 'vue';
-import type { GlassNavItem } from '../../uni_modules/atom-glass-nav/types';
+import type { GlassNavItem } from '../../uni_modules/liquid-glass-vue/web/types';
 
 const activeIndex = ref(0);
 const segment = ref(0);

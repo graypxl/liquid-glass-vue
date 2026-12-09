@@ -4,7 +4,7 @@
 
 The interface icons in `docs/public/icons` and `examples/showcase/assets/icons`,
 along with the search and clear masks in
-`uni_modules/atom-glass-nav/components/glass-input/input-symbols.ts`, are from Phosphor Icons
+`packages/web/components/glass-input/input-symbols.ts`, are from Phosphor Icons
 (https://phosphoricons.com, version 2.1.1), used under the MIT License:
 
     MIT License

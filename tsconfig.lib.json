@@ -3,8 +3,12 @@
   "compilerOptions": {
     "declaration": true,
     "emitDeclarationOnly": true,
-    "rootDir": ".",
-    "outDir": "dist/types"
+    "rootDir": "packages",
+    "outDir": "packages/vue/dist/types"
   },
-  "include": ["src", "uni_modules"]
+  "include": [
+    "packages/core",
+    "packages/web",
+    "packages/vue/src"
+  ]
 }
