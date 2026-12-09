@@ -1439,8 +1439,15 @@ html[data-morph] .hero__title-text[data-docked] {
 }
 
 .install__docs {
-  padding: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 16px;
   font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
 }
 
 /* Agent hand-off */

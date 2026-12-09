@@ -30,12 +30,14 @@ test('the homepage and documentation show and copy public npm installation', asy
   await expect(install.locator('.install__links')).toHaveCSS('column-gap', '12px');
   await expect(install.getByRole('link', { name: 'Documentation' })).toHaveCSS('padding-right', '12px');
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  const linkCenters = await install.locator('.install__links > a').evaluateAll(links => links.map(link => {
-    const { top, height } = link.getBoundingClientRect();
-    return top + height / 2;
+  const labelTops = await install.locator('.install__links > a').evaluateAll(links => links.map(link => {
+    const label = link.querySelector('.lg-button__label') ?? link;
+    const range = new Range();
+    range.selectNodeContents(label);
+    return range.getBoundingClientRect().top;
   }));
-  expect(linkCenters).toHaveLength(3);
-  expect(Math.max(...linkCenters) - Math.min(...linkCenters)).toBeLessThanOrEqual(1);
+  expect(labelTops).toHaveLength(3);
+  expect(Math.max(...labelTops) - Math.min(...labelTops)).toBeLessThanOrEqual(0.5);
   await expect(page.getByRole('navigation', { name: 'Footer' }).getByRole('link', { name: 'npm', exact: true })).toHaveAttribute('href', npm);
   await expect(page.getByRole('contentinfo')).toContainText('MIT License · © 2026 · Not affiliated with Apple Inc.');
   await install.getByRole('link', { name: 'Documentation' }).click();
