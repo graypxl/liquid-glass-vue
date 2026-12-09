@@ -124,7 +124,11 @@ function changeDock(change: () => void) {
 
     <GlassCard class="playground__panel" padding="16px 18px" radius="24px">
       <h3>Tab Bar</h3>
-      <div ref="dock" class="playground__dock" :data-labels="showLabels ? '' : undefined">
+      <div
+        ref="dock" class="playground__dock"
+        :data-labels="showLabels ? '' : undefined"
+        :style="{ '--playground-tab-count': dockItems.length }"
+      >
         <GlassNav
           v-model:active-index="activeTab" :items="dockItems" :show-labels="showLabels"
           aria-label="Playground navigation"

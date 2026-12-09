@@ -1066,6 +1066,12 @@ html[data-morph] .hero__title-text[data-docked] {
   pointer-events: none;
 }
 
+@media (max-width: 920px) {
+  .playground {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .playground__search {
   display: flex;
   flex-wrap: wrap;
@@ -1173,7 +1179,7 @@ html[data-morph] .hero__title-text[data-docked] {
   border-radius: 10px;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .playground__menu-row {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1258,14 +1264,28 @@ html[data-morph] .hero__title-text[data-docked] {
   }
 
   .playground {
-    grid-template-columns: minmax(0, 1fr);
     padding-inline: 16px;
   }
 
   /* Single digits need narrow segments, so the selector fits its row. */
   .playground__panel .setting .lg-track {
-    --lg-item-w: 46px;
-    flex: none;
+    --lg-item-w: 0px;
+    min-width: 0;
+    flex: 0 1 192px;
+  }
+
+  /* Keep the labels readable when Search is a separate control. */
+  .playground__dock[data-labels] {
+    flex-wrap: wrap;
+  }
+
+  .playground__dock[data-labels]:has(> .playground__dock-search) > .lg-nav {
+    flex: 1 0 min(100%, calc(39px * var(--playground-tab-count) + 8px));
+  }
+
+  .playground__dock[data-labels] > .playground__dock-search {
+    --lg-h: 56px;
+    margin-inline-start: auto;
   }
 
   .playground__buttons .lg-button {

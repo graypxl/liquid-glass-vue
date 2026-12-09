@@ -109,3 +109,74 @@ test('the responsive homepage fits both narrow viewports including its native vi
     await expect(page.locator('#demo video')).toBeVisible();
   }
 });
+
+test('Playground keeps wallpaper dates inside their card across layout breakpoints', async ({ page }) => {
+  await page.setViewportSize({ width: 735, height: 1000 });
+  await page.goto('/#refraction');
+  const playground = page.locator('.playground');
+  const wallpapers = playground.getByRole('list', { name: 'Wallpapers' });
+  await expect(wallpapers.getByRole('listitem')).toHaveCount(3);
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+
+  for (const width of [320, 520, 521, 735, 920, 921, 1200]) {
+    await page.setViewportSize({ width, height: 1000 });
+    const layout = await playground.evaluate(container => {
+      const stage = container.closest('.lens-demo')!.getBoundingClientRect();
+      const card = container.querySelector('.playground__panel--menu')!.getBoundingClientRect();
+      const dates = [...container.querySelectorAll('.playground__list small')];
+      return {
+        columns: getComputedStyle(container).gridTemplateColumns.split(' ').length,
+        clipped: dates.filter(date => {
+          const { left, right } = date.getBoundingClientRect();
+          return left < Math.max(card.left, stage.left) || right > Math.min(card.right, stage.right);
+        }).map(date => date.textContent),
+      };
+    });
+    expect(layout, `${width}px viewport`).toEqual({ columns: width <= 920 ? 1 : 2, clipped: [] });
+  }
+
+  await page.setViewportSize({ width: 735, height: 1000 });
+  await playground.getByRole('button', { name: 'Playground menu' }).click();
+  await page.getByRole('menuitemradio', { name: 'Newest first' }).click();
+  await expect(wallpapers.getByRole('listitem').first()).toContainText('Basalt');
+  await playground.getByRole('button', { name: 'Open playground sheet' }).click();
+  const sheet = page.getByRole('dialog', { name: 'Playground sheet' });
+  await expect(sheet).toBeVisible();
+  await sheet.getByRole('button', { name: 'Done' }).click();
+  await expect(sheet).toHaveCount(0);
+});
+
+test('Playground fits five labeled tabs and the detached search control on phones', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto('/#refraction');
+  const counts = page.getByRole('tablist', { name: 'Number of tabs' });
+  const nav = page.getByRole('tablist', { name: 'Playground navigation' });
+  await counts.getByRole('tab', { name: '5', exact: true }).click();
+  const split = page.getByRole('switch', { name: 'Tabs + Button' });
+  await expect(split).toHaveAttribute('aria-checked', 'false');
+  await split.click();
+  await expect(split).toHaveAttribute('aria-checked', 'true');
+  await expect(nav.getByRole('tab')).toHaveCount(5);
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const overflow = await nav.evaluate(bar => {
+      const bounds = bar.getBoundingClientRect();
+      const labels = [...bar.querySelectorAll(':scope > [role="tab"] > .lg-nav__label')]
+        .map(label => label.getBoundingClientRect());
+      return Math.max(0, ...labels.flatMap(({ left, right }, index) => [
+        bounds.left - left, right - bounds.right,
+        index ? labels[index - 1].right - left : 0,
+      ]));
+    });
+    expect(overflow, `${width}px tab labels`).toBeLessThanOrEqual(0.5);
+    const controlOverflow = await counts.evaluate(track => (
+      track.getBoundingClientRect().right - track.closest('.setting')!.getBoundingClientRect().right
+    ));
+    expect(controlOverflow, `${width}px tab count`).toBeLessThanOrEqual(0.5);
+  }
+
+  await nav.getByRole('tab', { name: 'Profile' }).click();
+  await expect(nav.getByRole('tab', { name: 'Profile' })).toHaveAttribute('aria-selected', 'true');
+});
