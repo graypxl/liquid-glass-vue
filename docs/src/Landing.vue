@@ -47,7 +47,7 @@ onMounted(async () => {
           <a :href="landingLinks.npm" target="_blank" rel="noreferrer">npm</a>
           <a :href="landingLinks.github" target="_blank" rel="noreferrer">GitHub</a>
         </nav>
-        <p class="footer__legal">MIT License · Liquid Glass for Vue 3</p>
+        <p class="footer__legal">MIT License · © 2026 · Not affiliated with Apple Inc.</p>
       </div>
     </footer>
   </div>

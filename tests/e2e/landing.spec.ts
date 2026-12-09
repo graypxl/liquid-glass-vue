@@ -37,6 +37,7 @@ test('the homepage and documentation show and copy public npm installation', asy
   expect(linkCenters).toHaveLength(3);
   expect(Math.max(...linkCenters) - Math.min(...linkCenters)).toBeLessThanOrEqual(1);
   await expect(page.getByRole('navigation', { name: 'Footer' }).getByRole('link', { name: 'npm', exact: true })).toHaveAttribute('href', npm);
+  await expect(page.getByRole('contentinfo')).toContainText('MIT License · © 2026 · Not affiliated with Apple Inc.');
   await install.getByRole('link', { name: 'Documentation' }).click();
   const guide = page.locator('#quick-start');
   await expect(guide.getByText(command, { exact: true })).toBeVisible();
