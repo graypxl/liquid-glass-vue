@@ -5,8 +5,8 @@ import InlineCode from './InlineCode.vue';
 import CodeBlock from './CodeBlock.vue';
 import DocsNav from './DocsNav.vue';
 import DocsPreview from './DocsPreview.vue';
-import { guides, installCommand, quickStart } from './guide';
-import { registryInstallCommand } from './landing-links';
+import { guides, quickStart } from './guide';
+import { installCommand } from './install-command';
 import { FAQS, PERFORMANCE } from './upstream/docs';
 
 type Theme = 'light' | 'dark';
@@ -53,13 +53,8 @@ onMounted(async () => {
     </section>
     <section id="quick-start">
       <h2>Add liquid glass to your app</h2>
-      <CodeBlock v-if="registryInstallCommand" :code="registryInstallCommand" label="install command" />
-      <template v-else>
-        <h3>Local development</h3>
-        <p>The npm release is pending. To develop from a source checkout, run <code>npm run build:lib &amp;&amp; npm pack</code> in this repository. Copy the generated archive to your Vue 3 app, then install it.</p>
-        <CodeBlock :code="installCommand" label="local install command" />
-      </template>
-      <p>Requires Vue 3. Import the stylesheet once at your app entry. For uni-app H5, copy
+      <CodeBlock :code="installCommand" label="install command" />
+      <p>Requires Vue 3.5.2 or later in Vue 3. Import the stylesheet once at your app entry. For uni-app H5, copy
         <code>uni_modules/atom-glass-nav</code> into your project and use the <code>glass-*</code> components with easycom.</p>
       <CodeBlock :code="quickStart" label="quick start code" />
     </section>

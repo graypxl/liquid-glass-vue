@@ -14,7 +14,7 @@ const home = import.meta.env.BASE_URL;
   <nav class="docs__nav" aria-label="Documentation">
     <GlassButton size="sm" class="docs__back" :icon="icon('arrow-left-bold', 15)" :href="home">Live demo</GlassButton>
     <GlassButton size="sm" :icon="brand('github', 16)" :href="landingLinks.github" target="_blank">GitHub</GlassButton>
-    <GlassButton v-if="landingLinks.npm" size="sm" :icon="brand('npm', 15)" :href="landingLinks.npm" target="_blank">npm</GlassButton>
+    <GlassButton size="sm" :icon="brand('npm', 15)" :href="landingLinks.npm" target="_blank" rel="noreferrer">npm</GlassButton>
     <GlassButton
       size="sm" class="nav__theme docs__theme" :data-mode="theme" :icon="themeIcons"
       :aria-label="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"

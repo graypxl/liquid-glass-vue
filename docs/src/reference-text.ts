@@ -1,4 +1,5 @@
-import { guides, installCommand, quickStart } from './guide';
+import { guides, quickStart } from './guide';
+import { installCommand, npmPackageUrl } from './install-command';
 
 const cell = (text: string) => text.replace(/\|/g, '\\|');
 
@@ -24,6 +25,7 @@ export const referenceText = {
     'MIT-licensed liquid glass controls for Vue 3 and uni-app Vue 3 H5.',
     '## Install',
     '```sh\n' + installCommand + '\n```',
+    'Package: [@graypxl/liquid-glass-vue on npm](' + npmPackageUrl + ').',
     'For uni-app H5, copy `uni_modules/atom-glass-nav` into the app and use easycom tags.',
     '## Quick start',
     '```vue\n' + quickStart + '\n```',

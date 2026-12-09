@@ -1,18 +1,53 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+const { name: packageName } = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as { name: string };
 
 test.use({ colorScheme: 'light', viewport: { width: 1440, height: 1000 } });
 
-test('the prerelease homepage directs visitors to local development without exposing a tarball command', async ({ page }) => {
+test('the homepage and documentation show and copy public npm installation', async ({ page, request }) => {
+  const command = `npm install ${packageName}`;
+  const npm = `https://www.npmjs.com/package/${packageName}`;
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: async (text: string) => { document.body.dataset.copied = text; } },
+    });
+  });
+
   await page.goto('/');
   const hero = page.locator('.hero');
-  await expect(hero.getByText('npm release pending')).toBeVisible();
-  await expect(hero.getByRole('button', { name: 'npm', exact: true })).toBeDisabled();
+  await expect(hero.locator('.install__command code')).toHaveText(command);
+  await hero.getByRole('button', { name: 'Copy install command' }).click();
+  await expect(page.locator('body')).toHaveAttribute('data-copied', command);
+  await hero.getByRole('button', { name: 'Copy setup prompt for AI agents' }).click();
+  await expect(page.locator('body')).toHaveAttribute('data-copied', new RegExp(command));
+  await expect(hero.getByRole('link', { name: 'npm', exact: true })).toHaveAttribute('href', npm);
   await expect(hero.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/graypxl/liquid-glass-vue');
-  await expect(page.locator('main')).not.toContainText('.tgz');
-  await hero.getByRole('link', { name: 'View local development setup' }).click();
-  await expect(page).toHaveURL(/\/docs\/#quick-start$/);
-  await expect(page.getByRole('heading', { name: 'Local development', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Copy local install command' })).toBeVisible();
+
+  const install = page.locator('#install');
+  await expect(install.locator('.install__command code')).toHaveText(command);
+  await expect(install.getByRole('link', { name: 'npm', exact: true })).toHaveAttribute('href', npm);
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  const linkCenters = await install.locator('.install__links > a').evaluateAll(links => links.map(link => {
+    const { top, height } = link.getBoundingClientRect();
+    return top + height / 2;
+  }));
+  expect(linkCenters).toHaveLength(3);
+  expect(Math.max(...linkCenters) - Math.min(...linkCenters)).toBeLessThanOrEqual(1);
+  await expect(page.getByRole('navigation', { name: 'Footer' }).getByRole('link', { name: 'npm', exact: true })).toHaveAttribute('href', npm);
+  await install.getByRole('link', { name: 'Documentation' }).click();
+  const guide = page.locator('#quick-start');
+  await expect(guide.getByText(command, { exact: true })).toBeVisible();
+  await guide.getByRole('button', { name: 'Copy install command' }).click();
+  await expect(page.locator('body')).toHaveAttribute('data-copied', command);
+  await expect(page.getByRole('navigation', { name: 'Documentation' }).getByRole('link', { name: 'npm', exact: true })).toHaveAttribute('href', npm);
+
+  const markdown = await request.get('/docs.md');
+  expect(markdown.ok()).toBe(true);
+  const text = await markdown.text();
+  expect(text).toContain(command);
+  expect(text).toContain(npm);
+  expect(text).not.toContain('.tgz');
 });
 
 test('homepage anchors, documentation, and standalone playground open the local pages', async ({ page }) => {

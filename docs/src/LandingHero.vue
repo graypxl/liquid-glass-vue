@@ -103,7 +103,7 @@ function sprinkle(event: PointerEvent) {
       <p class="hero__lede">Apple-Style Liquid Glass Components for Vue 3 and uni-app H5. MIT Licensed.</p>
       <div class="hero__ctas">
         <GlassButton variant="tinted" tint="#a371f7" :icon="brand('github', 18)" :href="landingLinks.github" target="_blank" rel="noreferrer">GitHub</GlassButton>
-        <GlassButton variant="tinted" tint="#e5484d" :icon="brand('npm', 16)" :href="landingLinks.npm" :disabled="!landingLinks.npm" target="_blank" rel="noreferrer">npm</GlassButton>
+        <GlassButton variant="tinted" tint="#e5484d" :icon="brand('npm', 16)" :href="landingLinks.npm" target="_blank" rel="noreferrer">npm</GlassButton>
         <GlassButton variant="tinted" :icon="brand('docs', 18)" :href="docs">Documentation</GlassButton>
         <GlassButton variant="filled" tint="#ff375f" :icon="icon('heart-bold', 18)" :href="landingLinks.support" :disabled="!landingLinks.support" :aria-disabled="!landingLinks.support || undefined" target="_blank" rel="noreferrer">Support</GlassButton>
       </div>

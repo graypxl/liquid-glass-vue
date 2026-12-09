@@ -8,8 +8,8 @@ function sfc(components: string, template: string, options: SnippetOptions = {})
   const imports = [
     options.vue && "import { " + options.vue + " } from 'vue';",
     options.icons && "import { " + options.icons + " } from '@phosphor-icons/vue';",
-    "import { " + components + " } from 'liquid-glass-vue-port';",
-    "import 'liquid-glass-vue-port/styles.css';",
+    "import { " + components + " } from '@graypxl/liquid-glass-vue';",
+    "import '@graypxl/liquid-glass-vue/styles.css';",
   ].filter(Boolean);
   const state = options.state ? '\n\n' + options.state : '';
   const nodes = template.split('\n').map(line => '  ' + line).join('\n');

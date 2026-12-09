@@ -23,8 +23,8 @@ function example(components: string, template: string, state: string, vue = 'ref
   const imports = [
     `import { ${vue} } from 'vue';`,
     ...(icons.length ? [`import { ${[...new Set(icons)].join(', ')} } from '@phosphor-icons/vue';`] : []),
-    `import { ${components} } from 'liquid-glass-vue-port';`,
-    "import 'liquid-glass-vue-port/styles.css';",
+    `import { ${components} } from '@graypxl/liquid-glass-vue';`,
+    "import '@graypxl/liquid-glass-vue/styles.css';",
   ];
   return ['<script setup lang="ts">', ...imports, '', state, '</script>', '', '<template>',
     ...template.split('\n').map(line => `  ${line}`), '</template>'].join('\n');

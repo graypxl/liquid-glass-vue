@@ -1,8 +1,5 @@
-import { name, version } from '../../package.json';
 import { snippets } from './snippets';
 export { quickStart } from './snippets';
-
-export const installCommand = `npm install ./${name}-${version}.tgz`;
 
 // Guide structure adapted from The Atom's MIT-licensed documentation.
 type Prop = { name: string; type: string; default?: string; description: string };

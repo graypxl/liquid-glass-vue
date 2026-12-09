@@ -17,13 +17,17 @@ npm run dev -- --host 127.0.0.1
 
 ## 普通 Vue 3
 
-独立 npm 包支持 Vue 3.5.2 及以上的 Vue 3 版本。源码开发时可在工程根目录运行 `npm pack` 构建安装包，再在宿主项目用 `npm install <安装包路径>` 安装。
+独立 npm 包支持 Vue 3.5.2 及以上的 Vue 3 版本。
+
+```bash
+npm install @graypxl/liquid-glass-vue
+```
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { GlassNav, GlassSwitch, type GlassNavItem } from 'liquid-glass-vue-port';
-import 'liquid-glass-vue-port/styles.css';
+import { GlassNav, GlassSwitch, type GlassNavItem } from '@graypxl/liquid-glass-vue';
+import '@graypxl/liquid-glass-vue/styles.css';
 
 const active = ref(0);
 const checked = ref(true);

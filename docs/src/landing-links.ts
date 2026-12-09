@@ -1,9 +1,8 @@
-import { name, repository } from '../../package.json';
+import { repository } from '../../package.json';
+import { npmPackageUrl } from './install-command';
 
 export const landingLinks = {
   github: repository.url.replace(/^git\+/, '').replace(/\.git$/, ''),
-  npm: import.meta.env.VITE_LANDING_NPM || undefined,
+  npm: npmPackageUrl,
   support: import.meta.env.VITE_LANDING_SUPPORT || undefined,
 };
-
-export const registryInstallCommand = landingLinks.npm ? `npm install ${name}` : undefined;

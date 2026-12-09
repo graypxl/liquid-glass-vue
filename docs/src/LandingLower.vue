@@ -174,8 +174,7 @@ onBeforeUnmount(() => {
     <CodeBlock class="install__snippet" :data-snippet-theme="mode" :code="quickSettings" label="example component" />
     <div class="install__links">
       <a class="install__docs" :href="docs">Documentation →</a>
-      <GlassButton v-if="landingLinks.npm" :href="landingLinks.npm" target="_blank" rel="noreferrer">npm</GlassButton>
-      <GlassButton v-else :href="`${docs}#quick-start`">Vue 3 setup</GlassButton>
+      <GlassButton :href="landingLinks.npm" target="_blank" rel="noreferrer">npm</GlassButton>
       <GlassButton :href="landingLinks.github" target="_blank" rel="noreferrer">GitHub</GlassButton>
     </div>
 

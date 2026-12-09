@@ -1,9 +1,9 @@
-import { registryInstallCommand } from './landing-links';
+import { installCommand } from './install-command';
 
 export const quickSettings = `<script setup lang="ts">
 import { ref } from 'vue';
-import { GlassButton, GlassCard, GlassSlider, GlassSwitch } from 'liquid-glass-vue-port';
-import 'liquid-glass-vue-port/styles.css';
+import { GlassButton, GlassCard, GlassSlider, GlassSwitch } from '@graypxl/liquid-glass-vue';
+import '@graypxl/liquid-glass-vue/styles.css';
 
 const wifi = ref(true);
 const volume = ref(60);
@@ -28,8 +28,8 @@ function save() {
 
 export const setupPrompt = `Add Liquid Glass components to this Vue 3 or uni-app H5 project.
 
-1. ${registryInstallCommand ? `For Vue 3, run ${registryInstallCommand}.` : 'The npm release is pending. For Vue 3 development from a source checkout, follow the Quick Start in the project documentation.'}
-2. Import 'liquid-glass-vue-port/styles.css' at the app entry and import the components you use from 'liquid-glass-vue-port'.
+1. For Vue 3, run ${installCommand}.
+2. Import '@graypxl/liquid-glass-vue/styles.css' at the app entry and import the components you use from '@graypxl/liquid-glass-vue'.
 3. For uni-app H5, copy uni_modules/atom-glass-nav into this project's uni_modules directory and use the easycom component names, such as <glass-button> and <glass-nav>.
 4. Use GlassButton for actions, GlassSwitch with v-model:checked for toggles, GlassNav with v-model:active-index for navigation, and GlassSegmented or GlassSlider with v-model:value for options and ranges.
 5. Use GlassInput for text and search, GlassMenu for actions, GlassCard for panels, and GlassSheet with v-model:open for sheets.
