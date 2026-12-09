@@ -45,6 +45,16 @@ declare const uni: {
   setNavigationBarColor?: (options: { frontColor: '#ffffff' | '#000000'; backgroundColor: string }) => void;
 };
 
+// #ifdef MP-ALIPAY
+declare const my: {
+  getLeftButtonsBoundingClientRect?: () => {
+    backButtonInteractive?: { right: number };
+    backButtonIcon?: { right: number };
+    homeButtonIcon?: { right: number };
+  };
+};
+// #endif
+
 function measureNativeHeader() {
   const window = uni.getWindowInfo?.() ?? uni.getSystemInfoSync?.();
   const width = window?.windowWidth ?? 320;
@@ -58,8 +68,22 @@ function measureNativeHeader() {
   const left = Math.max(16, (window?.safeAreaInsets?.left ?? 0) + 8);
   const right = Math.max(16, (window?.safeAreaInsets?.right ?? 0) + 8);
   const end = capsule ? capsule.left - 10 : width - Math.max(right, 104);
-  const available = end - left;
-  return { top, height, left, right, endInset: Math.max(0, width - end - right), narrow: available < 222 };
+  let start = left;
+
+  // #ifdef MP-ALIPAY
+  const buttons = my.getLeftButtonsBoundingClientRect?.();
+  const backRight = buttons?.backButtonInteractive?.right ?? buttons?.backButtonIcon?.right ?? 0;
+  const nativeRight = Math.max(backRight, buttons?.homeButtonIcon?.right ?? 0);
+  const buttonEnd = nativeRight > 0 && nativeRight < width / 2 ? nativeRight : left - 16 + 48;
+  start = Math.max(left, buttonEnd + 8);
+  // #endif
+
+  return {
+    top, height, left, right,
+    startInset: start - left,
+    endInset: Math.max(0, width - end - right),
+    narrow: end - start < 222,
+  };
 }
 
 const nativeHeader = ref<ReturnType<typeof measureNativeHeader>>();
@@ -70,6 +94,7 @@ const headerStyle = computed(() => {
     '--gallery-header-height': header.height + 'px',
     '--gallery-safe-left': header.left + 'px',
     '--gallery-safe-right': header.right + 'px',
+    '--gallery-header-start-inset': header.startInset + 'px',
     '--gallery-header-end-inset': header.endInset + 'px',
   };
 });
@@ -340,6 +365,7 @@ const menu = [
   box-sizing: border-box;
   max-width: none;
   min-height: var(--gallery-header-height);
+  padding-left: var(--gallery-header-start-inset);
   padding-right: var(--gallery-header-end-inset);
   margin-bottom: 20px;
   gap: 8px;
