@@ -3,7 +3,7 @@ import { useId } from 'vue';
 import { tr } from './landing-locale';
 
 const videoPath = import.meta.env.BASE_URL + 'video/';
-const mediaRevision = '?v=26801c4';
+const mediaRevision = '?v=a904d95';
 const descriptionId = useId();
 const label = tr('Liquid Glass Playground demo video', 'Liquid Glass Playground 演示视频');
 const description = tr(
