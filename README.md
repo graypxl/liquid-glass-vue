@@ -2,39 +2,39 @@
 
 <div align="center">
 
-<strong>面向 Vue 3 和 uni-app 的液态玻璃组件。</strong>
+<strong>Refracting liquid glass components for Vue 3 and uni-app.</strong>
 
-简体中文 · [English](README.en.md)
+English · [简体中文](README.zh-CN.md)
 
 [![npm](https://img.shields.io/npm/v/@graypxl/liquid-glass-vue?style=for-the-badge&logo=npm&color=cb3837)](https://www.npmjs.com/package/@graypxl/liquid-glass-vue)
-[![JavaScript 体积](https://img.shields.io/badge/JS_Gzip-25.7_kB-30d158?style=for-the-badge)](https://www.npmjs.com/package/@graypxl/liquid-glass-vue?activeTab=code)
-[![运行时依赖](https://img.shields.io/badge/Runtime_Dependencies-0-30d158?style=for-the-badge)](https://www.npmjs.com/package/@graypxl/liquid-glass-vue?activeTab=dependencies)
+[![JavaScript bundle size](https://img.shields.io/badge/JS_Gzip-25.7_kB-30d158?style=for-the-badge)](https://www.npmjs.com/package/@graypxl/liquid-glass-vue?activeTab=code)
+[![Runtime dependencies](https://img.shields.io/badge/Runtime_Dependencies-0-30d158?style=for-the-badge)](https://www.npmjs.com/package/@graypxl/liquid-glass-vue?activeTab=dependencies)
 
 ![Vue 3.5.2+](https://img.shields.io/badge/Vue-3.5.2%2B-42b883?style=for-the-badge&logo=vuedotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-types-3178c6?style=for-the-badge&logo=typescript&logoColor=white)
 [![License MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)](./LICENSE)
 
-[![在线演示](https://img.shields.io/badge/Live_Demo-Open-0a84ff?style=for-the-badge)](https://graypxl.github.io/liquid-glass-vue/)
-[![演示视频](https://img.shields.io/badge/Demo_Video-Watch-ff375f?style=for-the-badge)](https://graypxl.github.io/liquid-glass-vue/docs/#demo)
-[![组件文档](https://img.shields.io/badge/Docs-Read-1d1d1f?style=for-the-badge)](https://graypxl.github.io/liquid-glass-vue/docs/)
-[![手机演示](https://img.shields.io/badge/Playground-Try-7655a8?style=for-the-badge)](https://graypxl.github.io/liquid-glass-vue/playground/)
-[![GitHub 源码](https://img.shields.io/badge/GitHub-Source-181717?style=for-the-badge&logo=github)](https://github.com/graypxl/liquid-glass-vue)
+[![Live demo](https://img.shields.io/badge/Live_Demo-Open-0a84ff?style=for-the-badge)](https://graypxl.github.io/liquid-glass-vue/)
+[![Demo video](https://img.shields.io/badge/Demo_Video-Watch-ff375f?style=for-the-badge)](https://graypxl.github.io/liquid-glass-vue/docs/#demo)
+[![Documentation](https://img.shields.io/badge/Docs-Read-1d1d1f?style=for-the-badge)](https://graypxl.github.io/liquid-glass-vue/docs/)
+[![Phone playground](https://img.shields.io/badge/Playground-Try-7655a8?style=for-the-badge)](https://graypxl.github.io/liquid-glass-vue/playground/)
+[![GitHub source](https://img.shields.io/badge/GitHub-Source-181717?style=for-the-badge&logo=github)](https://github.com/graypxl/liquid-glass-vue)
 
-<a href="https://graypxl.github.io/liquid-glass-vue/docs/#demo"><img src=".github/component-gallery.jpg" width="100%" alt="九款液态玻璃组件在彩色壁纸上的展示" /></a>
+<a href="https://graypxl.github.io/liquid-glass-vue/docs/#demo"><img src=".github/component-gallery.jpg" width="100%" alt="Liquid Glass component gallery with nine components shown over colorful wallpapers" /></a>
 
-**[▶ 观看演示视频](https://graypxl.github.io/liquid-glass-vue/docs/#demo)**
+**[▶ Watch the demo video](https://graypxl.github.io/liquid-glass-vue/docs/#demo)**
 
 </div>
 
 ---
 
-浏览器渲染层透过弧形玻璃边缘对背景取样。在图片和滚动内容上能看到折射变化。按压和拖动使用弹簧动效，标签栏的镜片会跟随手指，松开后滑向目标标签。
+The browser renderer samples the backdrop through a curved glass edge. Layer a control over artwork or scrolling content to see the refraction. Presses and drags use springs, including a Tab Bar lens that follows your finger and settles on release.
 
-## 安装
+## Install
 
 ### Vue 3 · npm
 
-在 Vue 3.5.2 或更新版本的项目中安装，应用入口只需导入一次样式。
+Install in a project using Vue 3.5.2 or newer. Import the package stylesheet once at your app entry.
 
 ```sh
 npm install @graypxl/liquid-glass-vue
@@ -50,93 +50,93 @@ const wifi = ref(true);
 </script>
 
 <template>
-  <GlassSwitch v-model:checked="wifi" aria-label="启用 Wi-Fi" />
+  <GlassSwitch v-model:checked="wifi" aria-label="Enable Wi-Fi" />
 </template>
 ```
 
 ### uni-app Vue 3 · uni_modules
 
-同一个 uni-app Vue 3 项目安装一次插件，即可分别构建 Web（H5）、微信小程序和支付宝小程序。先在本仓库根目录构建插件候选版。
+Install the plugin once in your uni-app Vue 3 project and build for Web (H5), WeChat Mini Program, or Alipay Mini Program. Build the candidate from this repository’s root directory.
 
 ```sh
 npm ci
 npm run build:uni-app
 ```
 
-把 `dist/uni_modules/liquid-glass-vue` 整个目录复制到 CLI 项目的 `src/uni_modules`，或 HBuilderX 项目根目录下的 `uni_modules`。开启 easycom 自动扫描后可直接使用 `glass-*` 标签，H5 会自动加载组件样式。 [easycom 配置](https://uniapp.dcloud.net.cn/collocation/pages.html#easycom)
+Copy `dist/uni_modules/liquid-glass-vue` to `src/uni_modules` in a CLI project or `uni_modules` at the root of an HBuilderX project. With easycom auto-scan enabled, use the `glass-*` tags directly. H5 loads the component styles automatically. [easycom configuration](https://uniapp.dcloud.net.cn/collocation/pages.html#easycom)
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
 
 const activeIndex = ref(0);
-const tabs = ['首页', '收藏', '搜索'].map(label => ({ label }));
+const tabs = ['Home', 'Archive', 'Search'].map(label => ({ label }));
 </script>
 
 <template>
-  <glass-nav v-model:active-index="activeIndex" :items="tabs" aria-label="页面导航" />
+  <glass-nav v-model:active-index="activeIndex" :items="tabs" aria-label="Page navigation" />
 </template>
 ```
 
-uni-app 候选版请从构建产物手动安装。原生图标路径、菜单选择事件和弹层用法见 [uni-app 插件说明](packages/uni-app/readme.md)。
+Install the uni-app candidate manually from the build. For native icon paths, Menu selection events and overlay behavior, see the [uni-app plugin guide](packages/uni-app/readme.md).
 
-## 组件
+## Components
 
-| 组件 | Vue 导出 | uni-app 标签 | 用途 |
+| Component | Vue export | uni-app tag | What it does |
 | --- | --- | --- | --- |
-| [按钮](#glass-button) | `GlassButton` | `glass-button` | 支持文字和图标的按钮，按压时带弹簧反馈。 |
-| [开关](#glass-switch) | `GlassSwitch` | `glass-switch` | 点击或拖动滑块切换设置。 |
-| [滑块](#glass-slider) | `GlassSlider` | `glass-slider` | 使用轨道滑块或填充块调节数值。 |
-| [分段选择](#glass-segmented) | `GlassSegmented` | `glass-segmented` | 在一组选项之间移动选中镜片。 |
-| [标签栏](#glass-nav) | `GlassNav` | `glass-nav` | 点击或拖动镜片，松手后切换到目标标签。 |
-| [菜单](#glass-menu) | `GlassMenu` | `glass-menu` | 从玻璃按钮展开菜单。 |
-| [搜索与输入框](#glass-input) | `GlassInput` | `glass-input` | 支持文字输入、搜索、可选图标和清空操作。 |
-| [卡片](#glass-card) | `GlassCard` | `glass-card` | 用磨砂或透明玻璃面分组承载内容。 |
-| [底部弹层](#glass-sheet) | `GlassSheet` | `glass-sheet` | 支持多个停靠高度，可下拖关闭。 |
+| [Button](#glass-button) | `GlassButton` | `glass-button` | Text or icon actions with spring press feedback. |
+| [Toggle Switch](#glass-switch) | `GlassSwitch` | `glass-switch` | Tap or drag the thumb to toggle a setting. |
+| [Slider](#glass-slider) | `GlassSlider` | `glass-slider` | Adjust a value using a tracked thumb or a filled block. |
+| [Segmented Control](#glass-segmented) | `GlassSegmented` | `glass-segmented` | Move the selection lens across a compact row of options. |
+| [Tab Bar](#glass-nav) | `GlassNav` | `glass-nav` | Tap or drag the lens, then release to commit a tab. |
+| [Menu](#glass-menu) | `GlassMenu` | `glass-menu` | Open a menu anchored to its glass trigger. |
+| [Search and Text Field](#glass-input) | `GlassInput` | `glass-input` | Enter text or search, with optional icons and a clear action. |
+| [Card](#glass-card) | `GlassCard` | `glass-card` | Group content inside a frosted or clear glass surface. |
+| [Sheet](#glass-sheet) | `GlassSheet` | `glass-sheet` | A bottom sheet with adjustable height stops and drag-to-dismiss. |
 
-以下示例使用浏览器版 API。把对应组件从 `@graypxl/liquid-glass-vue` 导入，样式按上方说明加载一次。示例用到 `ref` 时，在 `<script setup>` 中从 Vue 导入。
+The examples below show the browser API. Import each named component from `@graypxl/liquid-glass-vue` and load the stylesheet once as shown above. In `<script setup>`, import `ref` from Vue when a snippet uses it.
 
 <a name="glass-button"></a>
 
-### 按钮 · `GlassButton`
+### Button · `GlassButton`
 
-支持文字和图标的按钮，按压时带弹簧反馈。
+Text or icon actions with spring press feedback.
 
 ```vue
-<GlassButton variant="clear">次要操作</GlassButton>
-<GlassButton variant="filled" tint="#006edb">应用</GlassButton>
+<GlassButton variant="clear">Secondary</GlassButton>
+<GlassButton variant="filled" tint="#006edb">Apply</GlassButton>
 ```
 
-| 属性或绑定 | 用途 |
+| Prop or binding | Use |
 | --- | --- |
-| `variant` | 支持 glass、clear、tinted、tinted-filled 和 filled。 |
-| `size` | 可选 sm、md、lg。 |
-| `disabled` | 禁用按钮。 |
+| `variant` | Glass, clear, tinted, tinted-filled, or filled. |
+| `size` | Choose sm, md, or lg. |
+| `disabled` | Disables the action. |
 
-[交互示例与完整 API](https://graypxl.github.io/liquid-glass-vue/docs/#button)
+[Interactive examples and full API](https://graypxl.github.io/liquid-glass-vue/docs/#button)
 
 <a name="glass-switch"></a>
 
-### 开关 · `GlassSwitch`
+### Toggle Switch · `GlassSwitch`
 
-点击或拖动滑块切换设置。
+Tap or drag the thumb to toggle a setting.
 
 ```vue
-<GlassSwitch v-model:checked="wifi" aria-label="无线网络" />
+<GlassSwitch v-model:checked="wifi" aria-label="Wi-Fi" />
 ```
 
-| 属性或绑定 | 用途 |
+| Prop or binding | Use |
 | --- | --- |
-| `v-model:checked` | 布尔状态，见安装示例。 |
-| `disabled` | 禁用时保持当前状态。 |
+| `v-model:checked` | Boolean state, as in the install example. |
+| `disabled` | Keeps the state fixed until re-enabled. |
 
-[交互示例与完整 API](https://graypxl.github.io/liquid-glass-vue/docs/#switch)
+[Interactive examples and full API](https://graypxl.github.io/liquid-glass-vue/docs/#switch)
 
 <a name="glass-slider"></a>
 
-### 滑块 · `GlassSlider`
+### Slider · `GlassSlider`
 
-使用轨道滑块或填充块调节数值。
+Adjust a value using a tracked thumb or a filled block.
 
 ```vue
 <script setup lang="ts">
@@ -148,24 +148,24 @@ const display = ref(70);
 </script>
 
 <template>
-  <GlassSlider v-model:value="volume" :step="5" aria-label="音量" />
-  <GlassSlider v-model:value="display" :show-thumb="false" label="亮度" aria-label="亮度" />
+  <GlassSlider v-model:value="volume" :step="5" aria-label="Volume" />
+  <GlassSlider v-model:value="display" :show-thumb="false" label="Display" aria-label="Display" />
 </template>
 ```
 
-| 属性或绑定 | 用途 |
+| Prop or binding | Use |
 | --- | --- |
-| `v-model:value` | 绑定当前数值。 |
-| `min / max / step` | 设定范围和步长。浏览器默认连续调节。 |
-| `show-thumb` | 设为 false 使用块状样式。 |
+| `v-model:value` | Current numeric value. |
+| `min / max / step` | Set bounds and increments. The browser default step is any. |
+| `show-thumb` | Set false to use the block style. |
 
-[交互示例与完整 API](https://graypxl.github.io/liquid-glass-vue/docs/#slider)
+[Interactive examples and full API](https://graypxl.github.io/liquid-glass-vue/docs/#slider)
 
 <a name="glass-segmented"></a>
 
-### 分段选择 · `GlassSegmented`
+### Segmented Control · `GlassSegmented`
 
-在一组选项之间移动选中镜片。
+Move the selection lens across a compact row of options.
 
 ```vue
 <script setup lang="ts">
@@ -173,55 +173,55 @@ const period = ref(0);
 </script>
 
 <template>
-  <GlassSegmented v-model:value="period" :options="['日', '周', '月']" aria-label="时间范围" />
+  <GlassSegmented v-model:value="period" :options="['Day', 'Week', 'Month']" aria-label="Time range" />
 </template>
 ```
 
-| 属性或绑定 | 用途 |
+| Prop or binding | Use |
 | --- | --- |
-| `options` | 传入标签或选项对象。 |
-| `v-model:value` | 从 0 开始的选中索引。 |
+| `options` | Supply labels or option records. |
+| `v-model:value` | Zero-based selected option index. |
 
-[交互示例与完整 API](https://graypxl.github.io/liquid-glass-vue/docs/#segmented)
+[Interactive examples and full API](https://graypxl.github.io/liquid-glass-vue/docs/#segmented)
 
 <a name="glass-nav"></a>
 
-### 标签栏 · `GlassNav`
+### Tab Bar · `GlassNav`
 
-点击或拖动镜片，松手后切换到目标标签。
+Tap or drag the lens, then release to commit a tab.
 
 ```vue
 <script setup lang="ts">
 const activeIndex = ref(0);
-const tabs = [{ label: '首页' }, { label: '收藏' }, { label: '搜索' }];
+const tabs = [{ label: 'Home' }, { label: 'Archive' }, { label: 'Search' }];
 </script>
 
 <template>
-  <GlassNav v-model:active-index="activeIndex" :items="tabs" show-labels aria-label="页面" />
+  <GlassNav v-model:active-index="activeIndex" :items="tabs" show-labels aria-label="Pages" />
 </template>
 ```
 
-| 属性或绑定 | 用途 |
+| Prop or binding | Use |
 | --- | --- |
-| `items` | 标签项包含 label，可附加图标。 |
-| `v-model:active-index` | 从 0 开始的选中标签索引。 |
-| `show-labels` | 显示各个标签的文字。 |
+| `items` | Tab records with a label and optional icon. |
+| `v-model:active-index` | Zero-based selected tab index. |
+| `show-labels` | Show each tab label. |
 
-[交互示例与完整 API](https://graypxl.github.io/liquid-glass-vue/docs/#tab-bar)
+[Interactive examples and full API](https://graypxl.github.io/liquid-glass-vue/docs/#tab-bar)
 
 <a name="glass-menu"></a>
 
-### 菜单 · `GlassMenu`
+### Menu · `GlassMenu`
 
-从玻璃按钮展开菜单。
+Open a menu anchored to its glass trigger.
 
 ```vue
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { GlassMenu } from '@graypxl/liquid-glass-vue';
 
-const sort = ref('最近');
-const items = computed(() => ['最近', '已收藏'].map(label => ({
+const sort = ref('Recent');
+const items = computed(() => ['Recent', 'Saved'].map(label => ({
   label,
   checked: sort.value === label,
   onSelect: () => { sort.value = label; },
@@ -229,25 +229,25 @@ const items = computed(() => ['最近', '已收藏'].map(label => ({
 </script>
 
 <template>
-  <GlassMenu :items="items" aria-label="排序方式">
+  <GlassMenu :items="items" aria-label="Sort by">
     <template #icon><span aria-hidden="true">⋯</span></template>
   </GlassMenu>
 </template>
 ```
 
-| 属性或绑定 | 用途 |
+| Prop or binding | Use |
 | --- | --- |
-| `items` | 浏览器版菜单项支持 checked、disabled、destructive 和 onSelect。 |
-| `align / width` | 设置展开方向和菜单宽度。 |
-| `aria-label` | 为菜单触发器提供可读名称。 |
+| `items` | Browser items support checked, disabled, destructive, and onSelect. |
+| `align / width` | Choose the anchoring edge and panel width. |
+| `aria-label` | Names the menu trigger. |
 
-[交互示例与完整 API](https://graypxl.github.io/liquid-glass-vue/docs/#menu)
+[Interactive examples and full API](https://graypxl.github.io/liquid-glass-vue/docs/#menu)
 
 <a name="glass-input"></a>
 
-### 搜索与输入框 · `GlassInput`
+### Search and Text Field · `GlassInput`
 
-支持文字输入、搜索、可选图标和清空操作。
+Enter text or search, with optional icons and a clear action.
 
 ```vue
 <script setup lang="ts">
@@ -255,43 +255,43 @@ const query = ref('');
 </script>
 
 <template>
-  <GlassInput v-model:value="query" type="search" placeholder="已收藏的项目" aria-label="搜索" />
+  <GlassInput v-model:value="query" type="search" placeholder="Saved items" aria-label="Search" />
 </template>
 ```
 
-| 属性或绑定 | 用途 |
+| Prop or binding | Use |
 | --- | --- |
-| `v-model:value` | 绑定当前文本。 |
-| `type` | 设为 search 可显示默认放大镜。 |
-| `label / placeholder` | 设置可见标签和空值提示。 |
+| `v-model:value` | Current text. |
+| `type` | Use search to show a magnifier by default. |
+| `label / placeholder` | Visible label and empty-state hint. |
 
-[交互示例与完整 API](https://graypxl.github.io/liquid-glass-vue/docs/#input)
+[Interactive examples and full API](https://graypxl.github.io/liquid-glass-vue/docs/#input)
 
 <a name="glass-card"></a>
 
-### 卡片 · `GlassCard`
+### Card · `GlassCard`
 
-用磨砂或透明玻璃面分组承载内容。
+Group content inside a frosted or clear glass surface.
 
 ```vue
 <GlassCard variant="clear" padding="20px" radius="24px">
-  <h3>已收藏的项目</h3>
+  <h3>Saved items</h3>
 </GlassCard>
 ```
 
-| 属性或绑定 | 用途 |
+| Prop or binding | Use |
 | --- | --- |
-| `variant` | 选择普通或透明材质。 |
-| `padding / radius` | 用 CSS 长度设置内边距和圆角。 |
-| `tint` | 为玻璃材质着色。 |
+| `variant` | Regular or clear material. |
+| `padding / radius` | Set inner spacing and corner radius with CSS lengths. |
+| `tint` | Apply a color to the glass surface. |
 
-[交互示例与完整 API](https://graypxl.github.io/liquid-glass-vue/docs/#card)
+[Interactive examples and full API](https://graypxl.github.io/liquid-glass-vue/docs/#card)
 
 <a name="glass-sheet"></a>
 
-### 底部弹层 · `GlassSheet`
+### Sheet · `GlassSheet`
 
-支持多个停靠高度，可下拖关闭。
+A bottom sheet with adjustable height stops and drag-to-dismiss.
 
 ```vue
 <script setup lang="ts">
@@ -299,35 +299,35 @@ const open = ref(false);
 </script>
 
 <template>
-  <GlassButton @click="open = true">详情</GlassButton>
-  <GlassSheet v-model:open="open" :detents="['medium', 'large']" aria-label="详情">
-    <p>已收藏的项目</p>
+  <GlassButton @click="open = true">Details</GlassButton>
+  <GlassSheet v-model:open="open" :detents="['medium', 'large']" aria-label="Details">
+    <p>Saved items</p>
   </GlassSheet>
 </template>
 ```
 
-| 属性或绑定 | 用途 |
+| Prop or binding | Use |
 | --- | --- |
-| `v-model:open` | 绑定弹层显隐。 |
-| `detents` | 传入 medium 和 large 可提供两档停靠高度。 |
-| `container` | 可让 Web 弹层留在指定的定位容器内。 |
+| `v-model:open` | Controls visibility. |
+| `detents` | Use medium and large to offer two resting heights. |
+| `container` | Keeps the Web sheet inside a positioned element. |
 
-[交互示例与完整 API](https://graypxl.github.io/liquid-glass-vue/docs/#sheet)
+[Interactive examples and full API](https://graypxl.github.io/liquid-glass-vue/docs/#sheet)
 
-## 运行成本
+## Lightweight
 
-已发布的 Vue 1.0.0 ES 模块实测 gzip 后约 **25.7 kB JavaScript 和 5.4 kB CSS**。Vue 由应用作为 peer dependency 提供。
+The published Vue 1.0.0 ES module measures approximately **25.7 kB of JavaScript and 5.4 kB of CSS gzipped**. Vue is a peer dependency.
 
-- Web 渲染层缓存位移贴图，弹簧动画共用帧循环并在稳定后停止。
-- 页面滚动和玻璃离开视口时，Web 渲染会暂停折射。也可调用 `setGlassQuality('low')` 降低静止玻璃的渲染开销。
+- The Web renderer caches displacement maps. Spring animations share a frame loop and stop when settled.
+- Web refraction pauses during scrolling and for offscreen surfaces. On the Web, `setGlassQuality('low')` can lower resting-surface cost.
 
-## 浅色与深色
+## Light and dark
 
-Web 和 H5 的默认配色跟随系统。可在祖先元素上设置 `data-theme="light"` 或 `data-theme="dark"`，再通过 `--lg-accent`、`--lg-fill` 等变量调整颜色。原生小程序候选版通过组件的 `dark` 属性切换配色。
+On Web and H5, the default palette follows the system. Set `data-theme="light"` or `data-theme="dark"` on an ancestor to choose a palette. Customize it with CSS variables such as `--lg-accent` and `--lg-fill`. In the native mini-program candidate, pass the component’s `dark` prop.
 
-## 自定义玻璃面
+## Build your own glass
 
-Vue 包也导出了可用于自定义玻璃面的浏览器组合式函数。
+The Vue package also exposes the browser composables for custom glass surfaces.
 
 ```vue
 <script setup lang="ts">
@@ -345,28 +345,28 @@ usePress(lens);
 </template>
 ```
 
-## 浏览器与平台支持
+## Browser and platform support
 
-| 环境 | 渲染与验证范围 |
+| Environment | Rendering and verification |
 | --- | --- |
-| Vue 3 Web 与 uni-app H5 的 Chromium | 在支持该能力的浏览器中提供实时背景折射、镜片、边缘高光和弹簧动效。 |
-| Safari / Firefox | 按浏览器和组件提供兼容效果。较早的 Safari 可能使用简化镜片。 |
-| 微信小程序 `mp-weixin` | 九个原生组件已在微信开发者工具验收，iOS 和 Android 真机待验证。 |
-| 支付宝小程序 `mp-alipay` | 九个组件已在支付宝 AppX 模拟器运行，iOS 和 Android 真机待验证。 |
-| Vue 2、uni-app App、uni-app x | 本期验证范围之外。 |
+| Chromium on Vue 3 Web and uni-app H5 | Live backdrop refraction on supported browsers, as well as lenses, rims and spring motion. |
+| Safari / Firefox | Compatibility effects vary by browser and component. Older Safari versions may use a simpler lens. |
+| WeChat Mini Program `mp-weixin` | Nine native components, verified in WeChat DevTools. Physical iOS and Android devices are pending. |
+| Alipay Mini Program `mp-alipay` | All nine components run in the Alipay AppX simulator. Physical iOS and Android devices are pending. |
+| Vue 2, uni-app App, uni-app x | Outside the current verification scope. |
 
-浏览器提供相关系统偏好时，Web 组件会响应减弱动态效果及降低透明度设置。 [浏览器支持说明](https://graypxl.github.io/liquid-glass-vue/docs/#browser-support)
+Web components follow reduced-motion and reduced-transparency preferences where the browser provides them. [Browser support guide](https://graypxl.github.io/liquid-glass-vue/docs/#browser-support)
 
-## 本地开发
+## Develop
 
-启动本地文档站后，打开 Vite 服务的 `/gallery/` 查看九组件展台。
+Start the docs and open `/gallery/` in the local Vite server for the nine-component gallery.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-构建两种分发包，并运行 Chromium、WebKit 和 uni-app H5 回归测试。
+Build the packages and run Chromium, WebKit, and uni-app H5 regression tests.
 
 ```sh
 npm --prefix examples/uni-app ci
@@ -376,7 +376,7 @@ npm run build
 npm run test:e2e
 ```
 
-运行 `npm --prefix examples/uni-app run dev:h5` 并打开 `/#/pages/components/index`，即可查看 H5 展台。以下命令将同一个 uni-app 展台构建为三个目标，并检查两个小程序产物。
+For the H5 gallery, run `npm --prefix examples/uni-app run dev:h5` and open `/#/pages/components/index`. These commands build the same uni-app gallery for all three targets and verify the two mini program outputs.
 
 ```sh
 npm --prefix examples/uni-app run build:h5
@@ -386,15 +386,15 @@ npm --prefix examples/uni-app run build:mp-alipay
 npm run test:package -- examples/uni-app/dist/build/mp-alipay
 ```
 
-分别将 `examples/uni-app/dist/build/mp-weixin` 和 `examples/uni-app/dist/build/mp-alipay` 导入对应的开发者工具。首页、收藏和搜索三个场景见独立的 [微信小程序手机演示](examples/uni-app-weixin)。
+Import `examples/uni-app/dist/build/mp-weixin` and `examples/uni-app/dist/build/mp-alipay` into the corresponding developer tools. The separate [WeChat phone demo](examples/uni-app-weixin) shows Home, Archive, and Search.
 
-分发与验收步骤见 [RELEASING.md](RELEASING.md)。问题可提交至 [GitHub](https://github.com/graypxl/liquid-glass-vue/issues)。
+See [RELEASING.md](RELEASING.md) for distribution and acceptance checks. Report bugs on [GitHub](https://github.com/graypxl/liquid-glass-vue/issues).
 
-## 许可证
+## License
 
-[MIT](LICENSE) · [第三方许可声明](THIRD_PARTY_NOTICES.md)
+[MIT](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-## 参考开源项目
+## Open source references
 
 - [The Atom Liquid Glass](https://github.com/zakisheriff/Liquid-Glass/tree/3d6fd4ee4f76fa12904e3e0650204f0547aceed3)
 - [glassy-liquid](https://github.com/9und30/glassy-liquid/tree/2361eb1)
