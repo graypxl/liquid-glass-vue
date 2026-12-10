@@ -43,7 +43,8 @@ including the phone artwork under `examples/showcase/assets/phone`.
 
 ## Playground demo recording
 
-The recording and poster under `docs/public/video` come from
+The video footage and poster under `docs/public/video` come from
 [`zakisheriff/Liquid-Glass` at `ce93130`](https://github.com/zakisheriff/Liquid-Glass/tree/ce93130caad8e5ade1766c159ad9f793b89fb7e0/demo/public/video).
 The original WebM is available from the [Liquid Glass site](https://liquidglass.theatom.lk/video/demo.webm).
-The upstream MIT license is reproduced in the root `LICENSE`.
+The upstream MIT license is reproduced in the root `LICENSE`. This site adds
+an original instrumental soundtrack produced for the project.

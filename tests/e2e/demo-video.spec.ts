@@ -4,9 +4,9 @@ test('the demo video provides localized descriptions and files under the site ba
   const base = new URL(baseURL!);
   const asset = (file: string) => new RegExp(`^${new URL('video/', base).pathname}${file.replace('.', '\\.')}\\?v=[a-f0-9]+$`);
   for (const locale of [
-    { route: './', name: 'Liquid Glass Playground demo video', description: /silent recording.*original Liquid Glass Playground/ },
-    { route: './zh/', name: 'Liquid Glass Playground 演示视频', description: /原版 Liquid Glass Playground.*无声录屏/ },
-    { route: './docs/', name: 'Liquid Glass Playground demo video', description: /silent recording.*original Liquid Glass Playground/ },
+    { route: './', name: 'Liquid Glass Playground demo video', description: /original Liquid Glass Playground.*original instrumental music/ },
+    { route: './zh/', name: 'Liquid Glass Playground 演示视频', description: /原版 Liquid Glass Playground.*原创器乐/ },
+    { route: './docs/', name: 'Liquid Glass Playground demo video', description: /original Liquid Glass Playground.*original instrumental music/ },
   ]) {
     await page.goto(locale.route);
     const video = page.locator('#demo video');
@@ -15,7 +15,7 @@ test('the demo video provides localized descriptions and files under the site ba
     await expect(video).toHaveAttribute('poster', asset('demo-poster.jpg'));
     await expect(video.locator('source')).toHaveCount(2);
     await expect(video.locator('source').first()).toHaveAttribute('src', asset('demo.webm'));
-    await expect(video.locator('source').first()).toHaveAttribute('type', 'video/webm; codecs="av01.0.12M.08"');
+    await expect(video.locator('source').first()).toHaveAttribute('type', 'video/webm; codecs="av01.0.12M.08, opus"');
     await expect(video.locator('source').last()).toHaveAttribute('src', asset('demo.mp4'));
   }
 });
