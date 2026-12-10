@@ -3,12 +3,12 @@ import { useId } from 'vue';
 import { tr } from './landing-locale';
 
 const videoPath = import.meta.env.BASE_URL + 'video/';
-const mediaRevision = '?v=e09e82e';
+const mediaRevision = '?v=26801c4';
 const descriptionId = useId();
 const label = tr('Liquid Glass Playground demo video', 'Liquid Glass Playground 演示视频');
 const description = tr(
-  'A recording of the original Liquid Glass Playground showing light and dark themes, buttons, sliders, switches, the tab bar, menu, and bottom sheet, with original instrumental music.',
-  '原版 Liquid Glass Playground 录屏，展示浅色和深色主题、按钮、滑块、开关、标签栏、菜单和底部弹层，配有原创器乐。',
+  'A silent recording of the original Liquid Glass Playground showing light and dark themes, buttons, sliders, switches, the tab bar, menu, and bottom sheet.',
+  '原版 Liquid Glass Playground 的无声录屏，展示浅色和深色主题、按钮、滑块、开关、标签栏、菜单和底部弹层。',
 );
 </script>
 
@@ -24,7 +24,7 @@ const description = tr(
     :aria-label="label"
     :aria-describedby="descriptionId"
   >
-    <source :src="videoPath + 'demo.webm' + mediaRevision" type='video/webm; codecs="av01.0.12M.08, opus"' />
+    <source :src="videoPath + 'demo.webm' + mediaRevision" type='video/webm; codecs="av01.0.12M.08"' />
     <source :src="videoPath + 'demo.mp4' + mediaRevision" type="video/mp4" />
     <a :href="videoPath + 'demo.mp4' + mediaRevision">{{ tr('Download the demo video', '下载演示视频') }}</a>
   </video>
