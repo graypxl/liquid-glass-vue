@@ -6,8 +6,8 @@ const videoPath = import.meta.env.BASE_URL + 'video/';
 const descriptionId = useId();
 const label = tr('Liquid Glass app demo video', 'Liquid Glass 应用演示视频');
 const description = tr(
-  'The recording switches between Home, Archive, and Search, shows refraction over the music player, and compares an exposure edit with the original photo. It has an original instrumental score.',
-  '视频切换首页、归档和搜索，展示音乐播放器的玻璃折射，并对比调整曝光前后的照片。视频包含原创器乐配乐。',
+  'The recording switches between Home, Archive, and Search, drags a glass lens over the music player, compares an exposure edit with the original photo, and ends in dark mode. It has an original instrumental score.',
+  '视频切换首页、归档和搜索，把玻璃镜片拖到音乐播放器上，对比调整曝光前后的照片，最后切换到深色模式。视频包含原创器乐配乐。',
 );
 </script>
 
