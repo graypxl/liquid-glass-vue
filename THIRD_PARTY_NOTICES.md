@@ -40,3 +40,10 @@ The SIL Open Font License is included at `docs/public/fonts/OFL.txt` and
 The Vue playground adapts the MIT-licensed phone demo from
 [`zakisheriff/Liquid-Glass` at `3d6fd4e`](https://github.com/zakisheriff/Liquid-Glass/tree/3d6fd4ee4f76fa12904e3e0650204f0547aceed3),
 including the phone artwork under `examples/showcase/assets/phone`.
+
+## Playground demo recording
+
+The recording and poster under `docs/public/video` come from
+[`zakisheriff/Liquid-Glass` at `ce93130`](https://github.com/zakisheriff/Liquid-Glass/tree/ce93130caad8e5ade1766c159ad9f793b89fb7e0/demo/public/video).
+The original WebM is available from the [Liquid Glass site](https://liquidglass.theatom.lk/video/demo.webm).
+The upstream MIT license is reproduced in the root `LICENSE`.

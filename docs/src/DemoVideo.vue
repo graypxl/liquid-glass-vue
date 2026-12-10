@@ -3,29 +3,30 @@ import { useId } from 'vue';
 import { tr } from './landing-locale';
 
 const videoPath = import.meta.env.BASE_URL + 'video/';
+const mediaRevision = '?v=26801c4';
 const descriptionId = useId();
-const label = tr('Liquid Glass app demo video', 'Liquid Glass 应用演示视频');
+const label = tr('Liquid Glass Playground demo video', 'Liquid Glass Playground 演示视频');
 const description = tr(
-  'The recording switches between Home, Archive, and Search, drags a glass lens over the music player, compares an exposure edit with the original photo, and ends in dark mode. It has an original instrumental score.',
-  '视频切换首页、归档和搜索，把玻璃镜片拖到音乐播放器上，对比调整曝光前后的照片，最后切换到深色模式。视频包含原创器乐配乐。',
+  'A silent recording of the original Liquid Glass Playground showing light and dark themes, buttons, sliders, switches, the tab bar, menu, and bottom sheet.',
+  '原版 Liquid Glass Playground 的无声录屏，展示浅色和深色主题、按钮、滑块、开关、标签栏、菜单和底部弹层。',
 );
 </script>
 
 <template>
   <video
     class="demo-video"
-    :poster="videoPath + 'demo-poster.jpg'"
-    width="1440"
-    height="976"
+    :poster="videoPath + 'demo-poster.jpg' + mediaRevision"
+    width="2440"
+    height="1652"
     playsinline
     controls
     preload="none"
     :aria-label="label"
     :aria-describedby="descriptionId"
   >
-    <source :src="videoPath + 'demo.webm'" type='video/webm; codecs="vp9, opus"' />
-    <source :src="videoPath + 'demo.mp4'" type="video/mp4" />
-    <a :href="videoPath + 'demo.mp4'">{{ tr('Download the demo video', '下载演示视频') }}</a>
+    <source :src="videoPath + 'demo.webm' + mediaRevision" type='video/webm; codecs="av01.0.12M.08"' />
+    <source :src="videoPath + 'demo.mp4' + mediaRevision" type="video/mp4" />
+    <a :href="videoPath + 'demo.mp4' + mediaRevision">{{ tr('Download the demo video', '下载演示视频') }}</a>
   </video>
   <p :id="descriptionId" hidden>{{ description }}</p>
 </template>

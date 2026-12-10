@@ -2,19 +2,21 @@ import { expect, test } from '@playwright/test';
 
 test('the demo video provides localized descriptions and files under the site base', async ({ page, baseURL }) => {
   const base = new URL(baseURL!);
+  const asset = (file: string) => new RegExp(`^${new URL('video/', base).pathname}${file.replace('.', '\\.')}\\?v=[a-f0-9]+$`);
   for (const locale of [
-    { route: './', name: 'Liquid Glass app demo video', description: /music player.*original photo/ },
-    { route: './zh/', name: 'Liquid Glass 应用演示视频', description: /音乐播放器.*调整曝光/ },
-    { route: './docs/', name: 'Liquid Glass app demo video', description: /music player.*original photo/ },
+    { route: './', name: 'Liquid Glass Playground demo video', description: /silent recording.*original Liquid Glass Playground/ },
+    { route: './zh/', name: 'Liquid Glass Playground 演示视频', description: /原版 Liquid Glass Playground.*无声录屏/ },
+    { route: './docs/', name: 'Liquid Glass Playground demo video', description: /silent recording.*original Liquid Glass Playground/ },
   ]) {
     await page.goto(locale.route);
     const video = page.locator('#demo video');
     await expect(video).toHaveAccessibleName(locale.name);
     await expect(video).toHaveAccessibleDescription(locale.description);
-    await expect(video).toHaveAttribute('poster', new URL('video/demo-poster.jpg', base).pathname);
+    await expect(video).toHaveAttribute('poster', asset('demo-poster.jpg'));
     await expect(video.locator('source')).toHaveCount(2);
-    await expect(video.locator('source').first()).toHaveAttribute('src', new URL('video/demo.webm', base).pathname);
-    await expect(video.locator('source').last()).toHaveAttribute('src', new URL('video/demo.mp4', base).pathname);
+    await expect(video.locator('source').first()).toHaveAttribute('src', asset('demo.webm'));
+    await expect(video.locator('source').first()).toHaveAttribute('type', 'video/webm; codecs="av01.0.12M.08"');
+    await expect(video.locator('source').last()).toHaveAttribute('src', asset('demo.mp4'));
   }
 });
 
