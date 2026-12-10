@@ -80,10 +80,10 @@ test('homepage anchors, documentation, and standalone playground open the local 
   await expect(title).toBeVisible();
 });
 
-test('the centered phone changes tabs and shares its preview theme with both decorative phones', async ({ page }) => {
+test('the centered Home phone keeps its tab and preview theme interactions', async ({ page }) => {
   await page.goto('/');
   const preview = page.getByTestId('landing-preview');
-  const ghosts = preview.locator('.device--ghost[inert]');
+  const ghosts = preview.locator('.hero__phone[inert]');
   const phone = preview.getByTestId('glass-showcase');
   await expect(ghosts).toHaveCount(2);
   const tabs = phone.getByRole('tablist', { name: 'App navigation', exact: true });
@@ -104,7 +104,7 @@ test('the centered phone changes tabs and shares its preview theme with both dec
 
   await phone.getByRole('switch', { name: 'Phone mockup dark mode' }).click();
   await expect(phone).toHaveAttribute('data-theme', 'dark');
-  await expect(preview.locator('.device--ghost[data-theme="dark"]')).toHaveCount(2);
+  await expect(preview.locator('.hero__phone[inert][data-theme="dark"]')).toHaveCount(2);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 

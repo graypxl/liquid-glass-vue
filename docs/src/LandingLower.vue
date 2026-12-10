@@ -9,7 +9,7 @@ import { icon } from './icons';
 import { mountLensOptics } from './landing-lens-optics';
 import { setupPrompt, quickSettings } from './landing-install';
 import { landingLinks } from './landing-links';
-import { isChinese, tr } from './landing-locale';
+import { tr } from './landing-locale';
 
 const props = defineProps<{ part: 'video' | 'playground' | 'install'; mode: 'light' | 'dark' }>();
 const docs = `${import.meta.env.BASE_URL}docs/`;
@@ -142,7 +142,7 @@ onBeforeUnmount(() => {
     <header class="section-head">
       <h2 id="showreel-title">{{ tr('Demo Video', '演示视频') }}</h2>
     </header>
-    <DemoVideo :label="isChinese ? 'Liquid Glass 交互录屏，演示按钮、滑块、开关、标签栏、菜单和底部弹层' : undefined" />
+    <DemoVideo />
   </section>
 
   <section v-else-if="part === 'playground'" id="refraction" class="lens-section" aria-labelledby="lens-section-title">

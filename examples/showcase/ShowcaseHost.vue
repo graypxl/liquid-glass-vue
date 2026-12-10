@@ -15,7 +15,9 @@ const previewMode = defineModel<'light' | 'dark'>('previewMode');
       <span class="device__button device__button--power" aria-hidden="true" />
       <div class="device__screen" data-testid="phone-screen">
         <div class="status" aria-hidden="true"><span class="status__island" /></div>
-        <GlassShowcase v-model:preview-mode="previewMode" :start-on-home="embedded" />
+        <slot>
+          <GlassShowcase v-model:preview-mode="previewMode" :start-on-home="embedded" />
+        </slot>
       </div>
     </div>
   </component>

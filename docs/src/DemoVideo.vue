@@ -1,42 +1,31 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { useId } from 'vue';
+import { tr } from './landing-locale';
 
-defineProps<{ label?: string }>();
-
-const video = ref<HTMLVideoElement | null>(null);
-let observer: IntersectionObserver | undefined;
-onMounted(() => {
-  const element = video.value;
-  if (!element) return;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  observer = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) {
-      if (element.preload !== 'auto') element.preload = 'auto';
-      if (!still) void element.play().catch(() => {});
-    } else {
-      element.pause();
-    }
-  }, { rootMargin: '200px 0px' });
-  observer.observe(element);
-});
-onBeforeUnmount(() => observer?.disconnect());
+const videoPath = import.meta.env.BASE_URL + 'video/';
+const descriptionId = useId();
+const label = tr('Liquid Glass app demo video', 'Liquid Glass 应用演示视频');
+const description = tr(
+  'The recording switches between Home, Archive, and Search, shows refraction over the music player, and compares an exposure edit with the original photo. It has an original instrumental score.',
+  '视频切换首页、归档和搜索，展示音乐播放器的玻璃折射，并对比调整曝光前后的照片。视频包含原创器乐配乐。',
+);
 </script>
 
 <template>
   <video
-    ref="video"
     class="demo-video"
-    poster="/video/demo-poster.jpg"
-    width="2440"
-    height="1652"
-    muted
-    loop
+    :poster="videoPath + 'demo-poster.jpg'"
+    width="1440"
+    height="976"
     playsinline
     controls
     preload="none"
-    :aria-label="label ?? 'Screen recording of the Liquid Glass playground: buttons, sliders, switches, tab bar, menu and sheet in use'"
+    :aria-label="label"
+    :aria-describedby="descriptionId"
   >
-    <source src="/video/demo.webm" type='video/webm; codecs="av01.0.12M.08"' />
-    <source src="/video/demo.mp4" type="video/mp4" />
+    <source :src="videoPath + 'demo.webm'" type='video/webm; codecs="vp9, opus"' />
+    <source :src="videoPath + 'demo.mp4'" type="video/mp4" />
+    <a :href="videoPath + 'demo.mp4'">{{ tr('Download the demo video', '下载演示视频') }}</a>
   </video>
+  <p :id="descriptionId" hidden>{{ description }}</p>
 </template>
